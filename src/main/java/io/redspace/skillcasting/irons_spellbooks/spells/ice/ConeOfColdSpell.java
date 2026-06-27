@@ -17,21 +17,19 @@ import io.redspace.skillcasting.irons_spellbooks.SpellSkillDamageSource;
 import io.redspace.skillcasting.lifecycle.ActiveCast;
 import io.redspace.skillcasting.lifecycle.SkillcastingData;
 import io.redspace.skillcasting.registry.SkillcastingComponentTypes;
+import io.redspace.skillcasting.util.SkillcastingUtils;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 import javax.annotation.Nullable;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
-import java.util.stream.Collectors;
 
 public class ConeOfColdSpell extends AbstractSpellSkill {
     @Override
@@ -78,31 +76,16 @@ public class ConeOfColdSpell extends AbstractSpellSkill {
 
     @Override
     public void onCast(Level level, CastContext castContext) {
-        List<AABB> coneColliders = new ArrayList<>(List.of(
-                new AABB(0, 0, 0, 1, 1, 1),
-                new AABB(0, 0, 0, 2.5, 1.5, 2.5),
-                new AABB(0, 0, 0, 3.5, 2, 3.5),
-                new AABB(0, 0, 0, 4.5, 3, 4.5)
-
-        ));
-        Vec3 direction = castContext.direction();
-        Vec3 origin = castContext.position().subtract(0, 0.5, 0);
-        for (int i = 0; i < coneColliders.size(); i++) {
-            AABB collider = coneColliders.get(i);
-            double distance = 1 + (i * collider.getXsize() / 2);
-            Vec3 position = origin.add(direction.scale(distance));
-            position = position.subtract(collider.getXsize() / 2, 0, collider.getZsize() / 2);
-            coneColliders.set(i, collider.move(position));
-        }
-        Set<Entity> entities = coneColliders.stream().flatMap(aabb -> level.getEntities(castContext.asEntityCaster(), aabb).stream()).filter(target ->
-                target.canBeHitByProjectile() && Utils.hasLineOfSight(level, origin, target.getBoundingBox().getCenter(), true)
-        ).collect(Collectors.toSet());
+        Vec3 origin = SkillcastingUtils.defaultConeOrigin(castContext);
+        Set<Entity> entities = SkillcastingUtils.collectConeTargets(castContext,
+                target -> SkillcastingUtils.isConeProjectileTarget(level, origin, target));
+        float damage = castContext.getOrDefault(SkillcastingComponentTypes.DAMAGE, 0f);
         entities.forEach(entity -> {
             if (!DamageSources.isFriendlyFireBetween(castContext.asEntityCaster(), entity)) {
                 if (entity instanceof LivingEntity livingEntity) {
                     DamageSources.ignoreNextKnockback(livingEntity);
                 }
-                DamageSources.applyDamage(entity, castContext.getOrDefault(SkillcastingComponentTypes.DAMAGE, 0f), this.getDamageSource(level, null, castContext.asEntityCaster()));
+                DamageSources.applyDamage(entity, damage, getDamageSource(level, null, castContext.asEntityCaster()));
             }
         });
     }
@@ -140,10 +123,6 @@ public class ConeOfColdSpell extends AbstractSpellSkill {
     public SpellSkillDamageSource getDamageSource(Level level, @Nullable Entity projectile, @Nullable Entity attacker) {
         return super.getDamageSource(level, projectile, attacker).setFreezeTicks(80);
     }
-
-//    public float getDamage(int spellLevel, LivingEntity caster) {
-//        return 1 + getSpellPower(spellLevel, caster) * .75f;
-//    }
 
     @Override
     public boolean shouldAIStopCasting(ActiveCast cast, Mob mob, LivingEntity target) {
