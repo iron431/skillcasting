@@ -1,7 +1,8 @@
 plugins {
     id 'java-library'
     id 'idea'
-    id 'net.neoforged.gradle.userdev' version '7.0.182'
+    id 'maven-publish'
+    id 'net.neoforged.moddev' version '2.0.141'
 }
 
 version = mod_version
@@ -13,12 +14,15 @@ base {
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
+neoForge {
+    version = project.neo_version
+}
+
 repositories {
     maven { url = "https://maven.kosmx.dev/" }
 }
 
 dependencies {
-    implementation "net.neoforged:neoforge:${neo_version}"
     implementation "dev.kosmx.player-anim:player-animation-lib-forge:${player_animator_version}"
 }
 
@@ -44,6 +48,29 @@ tasks.withType(ProcessResources).configureEach {
 
 java {
     withSourcesJar()
+}
+
+publishing {
+    publications {
+        mavenJava(MavenPublication) {
+            from components.java
+        }
+    }
+
+    repositories {
+        maven {
+            name = "redspace"
+            url = uri(version.endsWith('-SNAPSHOT') ? "https://code.redspace.io/snapshots" : "https://code.redspace.io/releases")
+
+            credentials {
+                username = System.getenv("MAVEN_USER")
+                password = System.getenv("MAVEN_PASS")
+            }
+            authentication {
+                basic(BasicAuthentication)
+            }
+        }
+    }
 }
 
 tasks.withType(JavaCompile).configureEach {
