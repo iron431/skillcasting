@@ -1,4 +1,4 @@
-package io.redspace.ironsspellbooks.mixin.skillcasting;
+package io.redspace.skillcasting.mixin;
 
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
@@ -32,7 +32,7 @@ public class SmithingRecipeMixin {
                             DataComponentType<T> type = (DataComponentType<T>) typedDataComponent.type();
                             Optional<? extends T> inputContainer = inputComponentPatch.get(type);
                             if (inputContainer != null && inputContainer.isPresent()) {
-                                //copy previous spells using new container vessel
+                                //copy previous skills using new container vessel
                                 ISkillContainerMutable mutable = resultSkillContainer.mutableCopy();
                                 for (var slot : inputContainer.get().getActiveSkills()) {
                                     mutable.setSkillAtIndex(slot.skillData(), slot.index());
