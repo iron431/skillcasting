@@ -51,16 +51,25 @@ java {
 }
 
 publishing {
+    tasks.publish.dependsOn 'build'
     publications {
+
         mavenJava(MavenPublication) {
-            from components.java
+            artifactId project.archivesBaseName
+            artifact jar
+            artifact sourcesJar
         }
     }
 
     repositories {
         maven {
             name = "redspace"
-            url = uri(version.endsWith('-SNAPSHOT') ? "https://code.redspace.io/snapshots" : "https://code.redspace.io/releases")
+
+            if (project.version.endsWith('-SNAPSHOT')) {
+                url uri("https://code.redspace.io/snapshots")
+            } else {
+                url uri("https://code.redspace.io/releases")
+            }
 
             credentials {
                 username = System.getenv("MAVEN_USER")
