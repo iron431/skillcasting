@@ -49,6 +49,13 @@ public final class SkillcastingClientPlayerEvents {
     }
 
     @SubscribeEvent
+    public static void onPlayerClone(ClientPlayerNetworkEvent.Clone event) {
+        // vanilla's client respawn never removes the local player it replaces, so that stale player
+        // still counts as a valid caster and its cast would keep its tickers and renderables running
+        SkillcastingData.get(event.getOldPlayer()).endActiveCast();
+    }
+
+    @SubscribeEvent
     public static void onPlayerLogOut(ClientPlayerNetworkEvent.LoggingOut event) {
         SkillcastClientTickManager.clear();
         SkillcastLevelRenderableManager.clear();
