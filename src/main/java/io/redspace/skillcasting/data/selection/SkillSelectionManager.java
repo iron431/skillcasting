@@ -59,6 +59,7 @@ public final class SkillSelectionManager {
             return;
         }
         options.clear();
+        selectionIndex = -1;
         selectionValid = false;
 
         var event = new GatherSkillSelectionEvent(player);
