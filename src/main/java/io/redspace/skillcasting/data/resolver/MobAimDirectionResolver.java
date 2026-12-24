@@ -22,6 +22,7 @@ public class MobAimDirectionResolver implements DirectionResolver {
             MobAimDirectionResolver::new);
 
     private static final float STRENGTH = 0.15f;
+    private static final float MAX_HEAD_TURN = 180;
 
     private Vec3 previousAimPosition;
     private Vec3 aimPosition;
@@ -72,12 +73,14 @@ public class MobAimDirectionResolver implements DirectionResolver {
         if (target == null && castContext.entityOwner() instanceof Mob mob) {
             target = mob.getTarget();
         }
-        if (target == null) {
-            return;
+        if (target != null) {
+            previousAimPosition = aimPosition;
+            aimPosition = aimPosition.add(target.getBoundingBox().getCenter().subtract(aimPosition).scale(STRENGTH));
+            castContext.components().markSyncedDirty(SkillcastingComponentTypes.DIRECTION_RESOLVER.get());
         }
-        previousAimPosition = aimPosition;
-        aimPosition = aimPosition.add(target.getBoundingBox().getCenter().subtract(aimPosition).scale(STRENGTH));
-        castContext.components().markSyncedDirty(SkillcastingComponentTypes.DIRECTION_RESOLVER.get());
+        if (castContext.entityOwner() instanceof Mob mob) {
+            mob.getLookControl().setLookAt(aimPosition.x, aimPosition.y, aimPosition.z, MAX_HEAD_TURN, MAX_HEAD_TURN);
+        }
     }
 
     public Vec3 getAimPosition() {
