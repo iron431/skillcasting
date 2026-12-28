@@ -6,8 +6,10 @@ import io.redspace.skillcasting.data.SkillcastingData;
 import io.redspace.skillcasting.network.ServerboundCastSelectedSkillPacket;
 import io.redspace.skillcasting.network.ServerboundQuickCastSkillPacket;
 import io.redspace.skillcasting.data.selection.SkillSelectionManager;
+import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
@@ -61,6 +63,11 @@ public final class SkillcastingInputEvents {
     }
 
     @SubscribeEvent
+    public static void onClientTickStart(ClientTickEvent.Pre event) {
+        handleHotbarKeys();
+    }
+
+    @SubscribeEvent
     public static void onClientTick(ClientTickEvent.Post event) {
         handleKeybinds();
     }
@@ -71,6 +78,37 @@ public final class SkillcastingInputEvents {
         // todo(skillcasting): BetterCombat compat (swing-progress gate) deferred until after the package extraction
         //return ((MinecraftClient_BetterCombat) Minecraft.getInstance()).getSwingProgress() == 1.0f;
         return true;
+    }
+
+    private static void quickCast(int index) {
+        if (isAllowedToCast()) {
+            PacketDistributor.sendToServer(new ServerboundQuickCastSkillPacket(index));
+        }
+    }
+
+    private static final boolean[] skillBarOwnsHotbarKey = new boolean[Inventory.getSelectionSize()];
+
+    private static void handleHotbarKeys() {
+        Player player = Minecraft.getInstance().player;
+        if (player == null) {
+            return;
+        }
+        boolean isSkillBarInUse = SKILLBAR_SCROLL_MODIFIER_KEYMAP.isDown() && !SkillcastingData.get(player).selectionManager().isEmpty();
+        KeyMapping[] hotbarKeys = Minecraft.getInstance().options.keyHotbarSlots;
+        for (int i = 0; i < hotbarKeys.length; i++) {
+            if (!isSkillBarInUse && !skillBarOwnsHotbarKey[i]) {
+                continue;
+            }
+            // key repeat clicks too
+            boolean clicked = false;
+            while (hotbarKeys[i].consumeClick()) {
+                clicked = true;
+            }
+            if (clicked && !skillBarOwnsHotbarKey[i]) {
+                quickCast(i);
+            }
+            skillBarOwnsHotbarKey[i] = hotbarKeys[i].isDown();
+        }
     }
 
     private static void handleKeybinds() {
@@ -94,9 +132,7 @@ public final class SkillcastingInputEvents {
         }
         for (int i = 0; i < QUICK_CAST_MAPPINGS.size(); i++) {
             if (QUICK_CAST_MAPPINGS.get(i).consume()) {
-                if (isAllowedToCast()) {
-                    PacketDistributor.sendToServer(new ServerboundQuickCastSkillPacket(i));
-                }
+                quickCast(i);
                 break;
             }
         }
