@@ -161,12 +161,13 @@ public final class SkillcastingEvents {
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onUseItem(PlayerInteractEvent.RightClickItem event) {
+        boolean isCastingImplement = event.getItemStack().has(SkillcastingDataComponents.CASTING_IMPLEMENT);
         if (SkillcastingData.has(event.getEntity()) && SkillcastingData.get(event.getEntity()).isCasting() &&
-                !SkillcastingData.get(event.getEntity()).getActiveCast().context().getCastSource().isFromSlot(event.getHand())) {
+                (isCastingImplement || !SkillcastingData.get(event.getEntity()).getActiveCast().context().getCastSource().isFromSlot(event.getHand()))) {
             event.setCanceled(true);
             return;
         }
-        if (event.getItemStack().has(SkillcastingDataComponents.CASTING_IMPLEMENT)) {
+        if (isCastingImplement) {
             if (event.getEntity() instanceof ServerPlayer serverPlayer) {
                 SkillcastingManager.attemptInitiateFromSelection(CasterRef.entity(serverPlayer));
             }
