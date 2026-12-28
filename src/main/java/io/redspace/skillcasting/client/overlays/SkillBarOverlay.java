@@ -1,7 +1,10 @@
 package io.redspace.skillcasting.client.overlays;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.blaze3d.vertex.PoseStack;
 import io.redspace.skillcasting.Skillcasting;
+import io.redspace.skillcasting.client.keybinds.KeyMappings;
 import io.redspace.skillcasting.config.SkillcastingClientConfig;
 import io.redspace.skillcasting.data.selection.SkillSelectionPriority;
 import io.redspace.skillcasting.data.AbstractSkill;
@@ -10,13 +13,24 @@ import io.redspace.skillcasting.data.skill.SkillData;
 import io.redspace.skillcasting.data.SkillcastingData;
 import io.redspace.skillcasting.data.selection.SkillSelectionManager;
 import net.minecraft.client.DeltaTracker;
+import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.LayeredDraw;
+import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec2;
+import org.apache.commons.lang3.StringUtils;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.Arrays;
+import java.util.Locale;
+import java.util.stream.Collectors;
 
 public final class SkillBarOverlay implements LayeredDraw.Layer {
     public static final SkillBarOverlay instance = new SkillBarOverlay();
@@ -25,6 +39,13 @@ public final class SkillBarOverlay implements LayeredDraw.Layer {
     static final int IMAGE_HEIGHT = 21;
     static final int CONTEXTUAL_FADE_WAIT = 80;
     static final int SLOT_SIZE = 22;
+    static final ResourceLocation KEY_SPRITE = Skillcasting.id("key");
+    static final ResourceLocation SMALL_KEY_FONT = Skillcasting.id("small_keys");
+    static final String SMALL_KEY_CHARACTERS = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ+-=[]\\;',./`";
+    static final int MAX_KEY_NAME_LENGTH = 3;
+    static final int KEY_HEIGHT = 9;
+    static final int KEY_PADDING = 2;
+    static final int KEY_OVERHANG = 2;
     static final int EDGE_MARGIN = 6;
     static float alpha = 1f;
     static int lastSkillCount;
@@ -48,6 +69,32 @@ public final class SkillBarOverlay implements LayeredDraw.Layer {
         Anchor(int mx, int my) {
             this.m1 = mx;
             this.m2 = my;
+        }
+    }
+
+    public enum KeyLabels {
+        Never,
+        Always,
+        WhileSkillBarKeyHeld
+    }
+
+    public enum KeyLabelStyle {
+        KeyCap,
+        Text
+    }
+
+    public enum KeyLabelAnchor {
+        TopLeft(0, 0),
+        Top(.5f, 0),
+        TopRight(1, 0),
+        BottomLeft(0, 1),
+        Bottom(.5f, 1),
+        BottomRight(1, 1);
+        final float x, y;
+
+        KeyLabelAnchor(float x, float y) {
+            this.x = x;
+            this.y = y;
         }
     }
 
@@ -151,13 +198,98 @@ public final class SkillBarOverlay implements LayeredDraw.Layer {
                 guiHelper.blit(TEXTURE, centerX + (int) locations.get(i).x, centerY + (int) locations.get(i).y, 0, 84, 22, 22);
             }
         }
+        if (shouldShowKeys()) {
+            for (int i = 0; i < locations.size(); i++) {
+                KeyMapping key = keyForSlot(i);
+                if (key != null) {
+                    drawKey(guiHelper, key, centerX + (int) locations.get(i).x, centerY + (int) locations.get(i).y);
+                }
+            }
+        }
         flushTranslucency();
+    }
+
+    private static boolean shouldShowKeys() {
+        return switch (SkillcastingClientConfig.KEY_LABELS.get()) {
+            case Never -> false;
+            case Always -> true;
+            case WhileSkillBarKeyHeld -> KeyMappings.SKILLBAR_SCROLL_MODIFIER_KEYMAP.isDown();
+        };
+    }
+
+    private static @Nullable KeyMapping keyForSlot(int index) {
+        KeyMapping[] hotbarKeys = Minecraft.getInstance().options.keyHotbarSlots;
+        if (SkillcastingClientConfig.SHOW_HOTBAR_KEYS.get() && KeyMappings.SKILLBAR_SCROLL_MODIFIER_KEYMAP.isDown()
+                && index < hotbarKeys.length && !hotbarKeys[index].isUnbound()) {
+            return hotbarKeys[index];
+        }
+        if (SkillcastingClientConfig.SHOW_QUICK_CAST_KEYS.get()
+                && index < KeyMappings.QUICK_CAST_MAPPINGS.size() && !KeyMappings.QUICK_CAST_MAPPINGS.get(index).isUnbound()) {
+            return KeyMappings.QUICK_CAST_MAPPINGS.get(index);
+        }
+        return null;
+    }
+
+    private static void drawKey(GuiGraphics guiHelper, KeyMapping key, int slotX, int slotY) {
+        Font font = Minecraft.getInstance().font;
+        String name = shortName(key);
+        MutableComponent label = Component.literal(name);
+        float scale = .5f;
+        if (name.chars().allMatch(character -> SMALL_KEY_CHARACTERS.indexOf(character) >= 0)) {
+            label.withStyle(style -> style.withFont(SMALL_KEY_FONT));
+            scale = 1;
+        }
+        int width = Mth.ceil((font.width(label) - 1) * scale) + 2 * KEY_PADDING;
+        KeyLabelAnchor anchor = SkillcastingClientConfig.KEY_LABEL_ANCHOR.get();
+        int x = slotX + (int) ((SLOT_SIZE - width) * anchor.x) + SkillcastingClientConfig.KEY_LABEL_X_OFFSET.get();
+        int y = slotY - KEY_OVERHANG + (int) ((SLOT_SIZE + 2 * KEY_OVERHANG - KEY_HEIGHT) * anchor.y) + SkillcastingClientConfig.KEY_LABEL_Y_OFFSET.get();
+        boolean hasKeyCap = SkillcastingClientConfig.KEY_LABEL_STYLE.get() == KeyLabelStyle.KeyCap;
+
+        // drawing text turns blending off
+        prepTranslucency();
+        if (hasKeyCap) {
+            guiHelper.blitSprite(KEY_SPRITE, x, y, width, KEY_HEIGHT);
+        }
+        PoseStack poseStack = guiHelper.pose();
+        poseStack.pushPose();
+        poseStack.translate(x + KEY_PADDING, y + KEY_PADDING, 0);
+        poseStack.scale(scale, scale, 1);
+        if (!hasKeyCap) {
+            // white text is lost on the selected slot's border
+            for (Direction side : Direction.Plane.HORIZONTAL) {
+                guiHelper.drawString(font, label, side.getStepX(), side.getStepZ(), 0x000000, false);
+            }
+        }
+        guiHelper.drawString(font, label, 0, 0, 0xFFFFFF, false);
+        poseStack.popPose();
+    }
+
+    private static String shortName(KeyMapping key) {
+        String modifier = switch (key.getKeyModifier()) {
+            case CONTROL -> "C+";
+            case SHIFT -> "S+";
+            case ALT -> "A+";
+            case NONE -> "";
+        };
+        return modifier + shortName(key.getKey());
+    }
+
+    private static String shortName(InputConstants.Key key) {
+        if (key.getType() == InputConstants.Type.MOUSE) {
+            return "M" + (key.getValue() + 1);
+        }
+        String[] words = key.getDisplayName().getString().toUpperCase(Locale.ROOT).split(" ");
+        if (words.length == 1) {
+            return StringUtils.left(words[0], MAX_KEY_NAME_LENGTH);
+        }
+        return Arrays.stream(words).map(word -> StringUtils.left(word, 1)).collect(Collectors.joining());
     }
 
     private static void handleFading(Player player, SkillcastingData data) {
         if (lastTick != player.tickCount) {
             lastTick = player.tickCount;
-            if (data.isCasting() || data.cooldowns().hasCooldownsActive() || data.recasts().hasRecastsActive()) {
+            if (data.isCasting() || data.cooldowns().hasCooldownsActive() || data.recasts().hasRecastsActive()
+                    || KeyMappings.SKILLBAR_SCROLL_MODIFIER_KEYMAP.isDown()) {
                 fadeoutDelay = CONTEXTUAL_FADE_WAIT;
             }
             if (fadeoutDelay > 0) {

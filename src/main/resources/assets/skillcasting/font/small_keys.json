@@ -1,0 +1,15 @@
+{
+  "providers": [
+    {
+      "type": "bitmap",
+      "file": "skillcasting:font/small_keys.png",
+      "height": 7,
+      "ascent": 7,
+      "chars": [
+        "0123456789ABCDEF",
+        "GHIJKLMNOPQRSTUV",
+        "WXYZ+-=[]\\;',./`"
+      ]
+    }
+  ]
+}
