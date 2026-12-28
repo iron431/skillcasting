@@ -25,8 +25,10 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec2;
+import net.neoforged.neoforge.client.settings.KeyModifier;
 import org.apache.commons.lang3.StringUtils;
 import org.jetbrains.annotations.Nullable;
+import org.lwjgl.glfw.GLFW;
 
 import java.util.Arrays;
 import java.util.Locale;
@@ -40,12 +42,18 @@ public final class SkillBarOverlay implements LayeredDraw.Layer {
     static final int CONTEXTUAL_FADE_WAIT = 80;
     static final int SLOT_SIZE = 22;
     static final ResourceLocation KEY_SPRITE = Skillcasting.id("key");
+    static final ResourceLocation MOUSE_SPRITE = Skillcasting.id("mouse");
+    static final ResourceLocation MOUSE_LEFT_SPRITE = Skillcasting.id("mouse_left");
+    static final ResourceLocation MOUSE_RIGHT_SPRITE = Skillcasting.id("mouse_right");
+    static final ResourceLocation MOUSE_MIDDLE_SPRITE = Skillcasting.id("mouse_middle");
     static final ResourceLocation SMALL_KEY_FONT = Skillcasting.id("small_keys");
     static final String SMALL_KEY_CHARACTERS = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ+-=[]\\;',./`";
     static final int MAX_KEY_NAME_LENGTH = 3;
     static final int KEY_HEIGHT = 9;
     static final int KEY_PADDING = 2;
     static final int KEY_OVERHANG = 2;
+    static final int MOUSE_WIDTH = 7;
+    static final int MOUSE_HEIGHT = 10;
     static final int EDGE_MARGIN = 6;
     static float alpha = 1f;
     static int lastSkillCount;
@@ -231,6 +239,13 @@ public final class SkillBarOverlay implements LayeredDraw.Layer {
     }
 
     private static void drawKey(GuiGraphics guiHelper, KeyMapping key, int slotX, int slotY) {
+        // drawing text turns blending off
+        prepTranslucency();
+        boolean hasKeyCap = SkillcastingClientConfig.KEY_LABEL_STYLE.get() == KeyLabelStyle.KeyCap;
+        if (hasKeyCap && key.getKey().getType() == InputConstants.Type.MOUSE && key.getKeyModifier() == KeyModifier.NONE) {
+            drawMouse(guiHelper, key.getKey().getValue(), labelX(slotX, MOUSE_WIDTH), labelY(slotY, MOUSE_HEIGHT));
+            return;
+        }
         Font font = Minecraft.getInstance().font;
         String name = shortName(key);
         MutableComponent label = Component.literal(name);
@@ -240,13 +255,8 @@ public final class SkillBarOverlay implements LayeredDraw.Layer {
             scale = 1;
         }
         int width = Mth.ceil((font.width(label) - 1) * scale) + 2 * KEY_PADDING;
-        KeyLabelAnchor anchor = SkillcastingClientConfig.KEY_LABEL_ANCHOR.get();
-        int x = slotX + (int) ((SLOT_SIZE - width) * anchor.x) + SkillcastingClientConfig.KEY_LABEL_X_OFFSET.get();
-        int y = slotY - KEY_OVERHANG + (int) ((SLOT_SIZE + 2 * KEY_OVERHANG - KEY_HEIGHT) * anchor.y) + SkillcastingClientConfig.KEY_LABEL_Y_OFFSET.get();
-        boolean hasKeyCap = SkillcastingClientConfig.KEY_LABEL_STYLE.get() == KeyLabelStyle.KeyCap;
-
-        // drawing text turns blending off
-        prepTranslucency();
+        int x = labelX(slotX, width);
+        int y = labelY(slotY, KEY_HEIGHT);
         if (hasKeyCap) {
             guiHelper.blitSprite(KEY_SPRITE, x, y, width, KEY_HEIGHT);
         }
@@ -262,6 +272,30 @@ public final class SkillBarOverlay implements LayeredDraw.Layer {
         }
         guiHelper.drawString(font, label, 0, 0, 0xFFFFFF, false);
         poseStack.popPose();
+    }
+
+    private static void drawMouse(GuiGraphics guiHelper, int button, int x, int y) {
+        ResourceLocation sprite = switch (button) {
+            case GLFW.GLFW_MOUSE_BUTTON_LEFT -> MOUSE_LEFT_SPRITE;
+            case GLFW.GLFW_MOUSE_BUTTON_RIGHT -> MOUSE_RIGHT_SPRITE;
+            case GLFW.GLFW_MOUSE_BUTTON_MIDDLE -> MOUSE_MIDDLE_SPRITE;
+            default -> MOUSE_SPRITE;
+        };
+        guiHelper.blitSprite(sprite, x, y, MOUSE_WIDTH, MOUSE_HEIGHT);
+        if (sprite == MOUSE_SPRITE) {
+            Component number = Component.literal(String.valueOf(button + 1)).withStyle(style -> style.withFont(SMALL_KEY_FONT));
+            guiHelper.drawString(Minecraft.getInstance().font, number, x + KEY_PADDING, y + KEY_PADDING + 1, 0xFFFFFF, false);
+        }
+    }
+
+    private static int labelX(int slotX, int width) {
+        float anchor = SkillcastingClientConfig.KEY_LABEL_ANCHOR.get().x;
+        return slotX + (int) ((SLOT_SIZE - width) * anchor) + SkillcastingClientConfig.KEY_LABEL_X_OFFSET.get();
+    }
+
+    private static int labelY(int slotY, int height) {
+        float anchor = SkillcastingClientConfig.KEY_LABEL_ANCHOR.get().y;
+        return slotY - KEY_OVERHANG + (int) ((SLOT_SIZE + 2 * KEY_OVERHANG - height) * anchor) + SkillcastingClientConfig.KEY_LABEL_Y_OFFSET.get();
     }
 
     private static String shortName(KeyMapping key) {

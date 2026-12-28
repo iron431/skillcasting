@@ -36,7 +36,7 @@ public final class SkillcastingClientConfig {
         SKILL_BAR_Y_OFFSET = BUILDER.define("skillBarYOffset", 0);
         BUILDER.push("KeyLabels");
         KEY_LABELS = BUILDER.comment("When to show the key that casts each skill on the skill bar").defineEnum("keyLabels", SkillBarOverlay.KeyLabels.Always);
-        KEY_LABEL_STYLE = BUILDER.comment("KeyCap draws the key's name on a small key. Text draws only the name.").defineEnum("keyLabelStyle", SkillBarOverlay.KeyLabelStyle.KeyCap);
+        KEY_LABEL_STYLE = BUILDER.comment("KeyCap draws the key's name on a small key, and mouse buttons as a small mouse. Text draws only the name.").defineEnum("keyLabelStyle", SkillBarOverlay.KeyLabelStyle.KeyCap);
         KEY_LABEL_ANCHOR = BUILDER.comment("Where on its skill bar slot each label sits").defineEnum("keyLabelAnchor", SkillBarOverlay.KeyLabelAnchor.Bottom);
         KEY_LABEL_X_OFFSET = BUILDER.define("keyLabelXOffset", 0);
         KEY_LABEL_Y_OFFSET = BUILDER.define("keyLabelYOffset", 0);
