@@ -20,7 +20,9 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 
 public final class SkillSelectionManager {
@@ -69,8 +71,16 @@ public final class SkillSelectionManager {
         var sortedSources = new ArrayList<>(event.getSources());
         sortedSources.sort(GatherSkillSelectionEvent.Source.ORDER);
 
+        Map<String, Integer> nextLocalIndexes = new HashMap<>();
         for (var source : sortedSources) {
-            addFromContainer(source.container(), source.castSource(), source.priority());
+            if (!isSelectable(source.container(), source.castSource())) {
+                continue;
+            }
+            String slot = source.castSource().equipmentSlot();
+            int firstLocalIndex = nextLocalIndexes.getOrDefault(slot, 0);
+            addFromContainer(source.container(), source.castSource(), source.priority(), firstLocalIndex);
+            // merged skills count, so armor does not renumber a weapon's skills
+            nextLocalIndexes.put(slot, firstLocalIndex + source.container().getMaxSkillCount());
         }
 
         if (!selectionValid && !options.isEmpty()) {
@@ -120,20 +130,22 @@ public final class SkillSelectionManager {
         });
     }
 
-    private void addFromContainer(ISkillContainer container, CastSource castSource, SkillSelectionPriority priority) {
-        if (!(container.isSkillWheel() && (!container.mustEquip() || !isHandSlot(castSource.equipmentSlot())))) {
-            return;
-        }
+    private void addFromContainer(ISkillContainer container, CastSource castSource, SkillSelectionPriority priority, int firstLocalIndex) {
         for (SkillSlot skillSlot : container.getActiveSkills()) {
-            int globalIndex = addOrMergeSelectionOption(new SelectionOption(skillSlot.skillData(), castSource, skillSlot.index(), options.size(), priority));
+            int localIndex = firstLocalIndex + skillSlot.index();
+            int globalIndex = addOrMergeSelectionOption(new SelectionOption(skillSlot.skillData(), castSource, localIndex, options.size(), priority));
             if (globalIndex >= 0
                     && !skillSelection.isEmpty()
-                    && skillSelection.index() == skillSlot.index()
+                    && skillSelection.index() == localIndex
                     && Objects.equals(skillSelection.equipmentSlot(), castSource.equipmentSlot())) {
                 selectionIndex = globalIndex;
                 selectionValid = true;
             }
         }
+    }
+
+    private static boolean isSelectable(ISkillContainer container, CastSource castSource) {
+        return container.isSkillWheel() && (!container.mustEquip() || !isHandSlot(castSource.equipmentSlot()));
     }
 
     private static boolean isHandSlot(String equipmentSlot) {
