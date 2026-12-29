@@ -6,12 +6,14 @@ import io.redspace.skillcasting.data.SkillcastingData;
 import io.redspace.skillcasting.network.ServerboundCastSelectedSkillPacket;
 import io.redspace.skillcasting.network.ServerboundQuickCastSkillPacket;
 import io.redspace.skillcasting.data.selection.SkillSelectionManager;
+import net.bettercombat.api.MinecraftClient_BetterCombat;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.InputEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
@@ -78,9 +80,7 @@ public final class SkillcastingInputEvents {
     private static boolean wasSkillWheelDown;
 
     private static boolean isAllowedToCast() {
-        // todo(skillcasting): BetterCombat compat (swing-progress gate) deferred until after the package extraction
-        //return ((MinecraftClient_BetterCombat) Minecraft.getInstance()).getSwingProgress() == 1.0f;
-        return true;
+        return !ModList.get().isLoaded("bettercombat") || !((MinecraftClient_BetterCombat) Minecraft.getInstance()).isWeaponSwingInProgress();
     }
 
     private static void quickCast(int index) {

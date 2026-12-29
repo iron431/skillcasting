@@ -50,10 +50,17 @@ neoForge {
 
 repositories {
     maven { url = "https://maven.kosmx.dev/" }
+    maven {
+        url = "https://api.modrinth.com/maven"
+        content {
+            includeGroup("maven.modrinth")
+        }
+    }
 }
 
 dependencies {
     implementation "dev.kosmx.player-anim:player-animation-lib-forge:${player_animator_version}"
+    compileOnly "maven.modrinth:better-combat:${better_combat_version}"
 }
 
 tasks.withType(ProcessResources).configureEach {
