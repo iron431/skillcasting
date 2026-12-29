@@ -19,12 +19,14 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.AABB;
+import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
 
 import java.util.Optional;
 
+@ApiStatus.Internal
 public final class SkillTargetingLayer {
     public static final ResourceLocation TEXTURE = Skillcasting.id("textures/entity/target/heal.png");
 

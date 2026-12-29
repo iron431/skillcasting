@@ -14,6 +14,7 @@ import io.redspace.skillcasting.registry.SkillcastingRegistries;
 import io.redspace.skillcasting.summon.SummonManager;
 import net.minecraft.core.Holder;
 import net.neoforged.neoforge.common.NeoForge;
+import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.HashMap;
@@ -118,6 +119,7 @@ public final class RecastManager {
         recasts.putAll(synced);
     }
 
+    @ApiStatus.Internal
     public void applySynced(Holder<AbstractSkill> skill, @Nullable RecastInstance instance) {
         if (instance == null) {
             recasts.remove(skill);

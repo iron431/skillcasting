@@ -2,10 +2,12 @@ package io.redspace.skillcasting.client.render;
 
 import io.redspace.skillcasting.data.selection.SkillSelectionManager;
 import net.minecraft.world.phys.Vec2;
+import org.jetbrains.annotations.ApiStatus;
 
 import java.util.ArrayList;
 import java.util.List;
 
+@ApiStatus.Internal
 public final class ClientRenderCache {
     public static List<Vec2> relativeSkillBarSlotLocations = new ArrayList<>();
 

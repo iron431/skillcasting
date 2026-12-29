@@ -5,6 +5,7 @@ import io.redspace.skillcasting.Skillcasting;
 import io.redspace.skillcasting.data.AbstractSkill;
 import io.redspace.skillcasting.registry.SkillcastingRegistries;
 import net.minecraft.core.Holder;
+import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.HashMap;
@@ -121,6 +122,7 @@ public final class CooldownManager {
         return get(SkillcastingRegistries.SKILL_REGISTRY.wrapAsHolder(skill));
     }
 
+    @ApiStatus.Internal
     public void applySynced(Holder<AbstractSkill> skill, @Nullable CooldownInstance instance) {
         if (instance == null) {
             cooldowns.remove(skill);

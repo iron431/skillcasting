@@ -7,10 +7,12 @@ import io.redspace.skillcasting.data.SkillcastingData;
 import net.minecraft.client.Minecraft;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
+import org.jetbrains.annotations.ApiStatus;
 
 import java.util.ArrayList;
 import java.util.List;
 
+@ApiStatus.Internal
 public class SkillcastClientTickManager {
     private record Wrapped(CastContext castContext, ClientSkillTicker ticker) {
     }

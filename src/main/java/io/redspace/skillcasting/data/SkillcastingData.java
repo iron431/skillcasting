@@ -15,6 +15,7 @@ import io.redspace.skillcasting.data.selection.SkillSelection;
 import io.redspace.skillcasting.data.selection.SkillSelectionManager;
 import net.minecraft.core.Holder;
 import net.neoforged.neoforge.attachment.IAttachmentHolder;
+import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Map;
@@ -58,6 +59,7 @@ public final class SkillcastingData {
         return lastCastSource;
     }
 
+    @ApiStatus.Internal
     public void setLastCastSource(@Nullable CastSource lastCastSource) {
         this.lastCastSource = lastCastSource;
     }
@@ -87,18 +89,22 @@ public final class SkillcastingData {
         return selectionManager;
     }
 
+    @ApiStatus.Internal
     public void applySyncedCooldowns(Map<Holder<AbstractSkill>, CooldownInstance> synced) {
         cooldowns.replaceFrom(synced);
     }
 
+    @ApiStatus.Internal
     public void applySyncedRecasts(Map<Holder<AbstractSkill>, RecastInstance> syncedRecasts) {
         recasts.replaceFrom(syncedRecasts);
     }
 
+    @ApiStatus.Internal
     public void applySyncedCooldown(Holder<AbstractSkill> skill, @Nullable CooldownInstance instance) {
         cooldowns.applySynced(skill, instance);
     }
 
+    @ApiStatus.Internal
     public void applySyncedRecast(Holder<AbstractSkill> skill, @Nullable RecastInstance instance) {
         recasts.applySynced(skill, instance);
     }
@@ -113,10 +119,12 @@ public final class SkillcastingData {
         return activeCast;
     }
 
+    @ApiStatus.Internal
     public void activateCast(ActiveCast activeCast) {
         this.activeCast = activeCast;
     }
 
+    @ApiStatus.Internal
     public void endActiveCast() {
         this.activeCast = null;
     }

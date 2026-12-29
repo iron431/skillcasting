@@ -13,6 +13,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -63,12 +64,14 @@ public final class VirtualCasterManager {
         finished.forEach(VirtualCasterManager::discard);
     }
 
+    @ApiStatus.Internal
     public static void addClient(Level level, CasterId.Virtual id, Vec3 position, Vec3 forward, int ownerEntityId) {
         if (level.dimension().equals(id.dimension())) {
             getOrCreate(level).put(id.id(), new VirtualCaster(level, id.id(), position, forward, null, ownerEntityId));
         }
     }
 
+    @ApiStatus.Internal
     public static void removeClient(Level level, CasterId.Virtual id) {
         VirtualCaster caster = getOrCreate(level).remove(id.id());
         if (caster != null) {
