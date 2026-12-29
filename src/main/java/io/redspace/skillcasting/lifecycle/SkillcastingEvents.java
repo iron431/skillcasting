@@ -139,8 +139,7 @@ public final class SkillcastingEvents {
                 data.getActiveCast(), event.getFrom(), event.getTo(), event.getSlot())) {
             SkillcastingManager.cancelCast(CasterRef.entity(player), CastEndReason.INTERRUPTED);
         }
-        data.selectionManager().refresh(player);
-        SkillcastingNetwork.syncSelection(player, data);
+        SkillcastingManager.refreshSelection(player);
     }
 
     @SubscribeEvent

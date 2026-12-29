@@ -159,6 +159,12 @@ public final class SkillcastingManager {
         SkillcastingData.get(player).selectionManager().applySelection(selection);
     }
 
+    public static void refreshSelection(ServerPlayer player) {
+        SkillcastingData data = SkillcastingData.get(player);
+        data.selectionManager().refresh(player);
+        SkillcastingNetwork.syncSelection(player, data);
+    }
+
     public static void cancelCast(CasterRef caster, CastEndReason reason) {
         if (caster.level().isClientSide()) {
             return;

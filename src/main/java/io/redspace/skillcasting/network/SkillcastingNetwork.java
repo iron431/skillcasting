@@ -11,6 +11,7 @@ import io.redspace.skillcasting.data.cast.CasterRef;
 import io.redspace.skillcasting.data.component.CastComponentMap;
 import io.redspace.skillcasting.data.component.ComponentType;
 import io.redspace.skillcasting.data.recast.RecastInstance;
+import io.redspace.skillcasting.lifecycle.SkillcastingManager;
 import net.minecraft.core.Holder;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.network.PacketDistributor;
@@ -27,8 +28,7 @@ public final class SkillcastingNetwork {
     public static void syncAll(ServerPlayer player) {
         var casterRef = CasterRef.entity(player);
         var data = casterRef.skillcastingData();
-        data.selectionManager().refresh(player);
-        SkillcastingNetwork.syncSelection(player, data);
+        SkillcastingManager.refreshSelection(player);
         SkillcastingNetwork.syncAllCooldowns(casterRef, data);
         SkillcastingNetwork.syncAllRecasts(casterRef, data);
     }
