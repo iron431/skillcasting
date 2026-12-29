@@ -18,6 +18,8 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.LayeredDraw;
+import net.minecraft.client.gui.font.FontSet;
+import net.minecraft.client.gui.font.glyphs.SpecialGlyphs;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -47,10 +49,11 @@ public final class SkillBarOverlay implements LayeredDraw.Layer {
     static final ResourceLocation MOUSE_RIGHT_SPRITE = Skillcasting.id("mouse_right");
     static final ResourceLocation MOUSE_MIDDLE_SPRITE = Skillcasting.id("mouse_middle");
     static final ResourceLocation SMALL_KEY_FONT = Skillcasting.id("small_keys");
-    static final String SMALL_KEY_CHARACTERS = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ+-=[]\\;',./`";
+    static final String ACCENTED_KEY_CHARACTERS = "ÀÁÂÃÄÅĀĂĆĈĊČĎÈÉÊËĒĖĚĜĞĠĤÌÍÎÏĨĪİĴĹÑŃŇÒÓÔÕÖŌŐŔŘŚŜŠŤÙÚÛÜŨŪŬŮŰŴÝŶŸŹŻŽΪΫЙЁЃЇЌЎ";
     static final int MAX_KEY_NAME_LENGTH = 3;
     static final int KEY_HEIGHT = 9;
     static final int KEY_PADDING = 2;
+    static final int KEY_ACCENT_HEIGHT = 2;
     static final int KEY_OVERHANG = 2;
     static final int MOUSE_WIDTH = 7;
     static final int MOUSE_HEIGHT = 10;
@@ -250,19 +253,25 @@ public final class SkillBarOverlay implements LayeredDraw.Layer {
         String name = shortName(key);
         MutableComponent label = Component.literal(name);
         float scale = .5f;
-        if (name.chars().allMatch(character -> SMALL_KEY_CHARACTERS.indexOf(character) >= 0)) {
+        int accentHeight = 0;
+        FontSet smallKeys = font.getFontSet(SMALL_KEY_FONT);
+        if (name.codePoints().allMatch(character -> smallKeys.getGlyphInfo(character, false) != SpecialGlyphs.MISSING)) {
             label.withStyle(style -> style.withFont(SMALL_KEY_FONT));
             scale = 1;
+            if (StringUtils.containsAny(name, ACCENTED_KEY_CHARACTERS)) {
+                accentHeight = KEY_ACCENT_HEIGHT;
+            }
         }
         int width = Mth.ceil((font.width(label) - 1) * scale) + 2 * KEY_PADDING;
         int x = labelX(slotX, width);
-        int y = labelY(slotY, KEY_HEIGHT);
+        int height = KEY_HEIGHT + accentHeight;
+        int y = labelY(slotY, height);
         if (hasKeyCap) {
-            guiHelper.blitSprite(KEY_SPRITE, x, y, width, KEY_HEIGHT);
+            guiHelper.blitSprite(KEY_SPRITE, x, y, width, height);
         }
         PoseStack poseStack = guiHelper.pose();
         poseStack.pushPose();
-        poseStack.translate(x + KEY_PADDING, y + KEY_PADDING, 0);
+        poseStack.translate(x + KEY_PADDING, y + KEY_PADDING + accentHeight, 0);
         poseStack.scale(scale, scale, 1);
         if (!hasKeyCap) {
             // white text is lost on the selected slot's border
