@@ -4,6 +4,7 @@ package io.redspace.skillcasting.lifecycle;
 import net.neoforged.neoforge.event.level.ChunkEvent;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.event.level.LevelEvent;
+import io.redspace.skillcasting.data.CastContext;
 import io.redspace.skillcasting.data.SkillcastingData;
 import io.redspace.skillcasting.data.recast.RecastInstance;
 import io.redspace.skillcasting.data.recast.RecastManager;
@@ -11,6 +12,7 @@ import io.redspace.skillcasting.data.recast.RecastResult;
 import io.redspace.skillcasting.data.cast.ActiveCast;
 import io.redspace.skillcasting.data.cast.CastEndReason;
 import io.redspace.skillcasting.data.cast.CasterRef;
+import io.redspace.skillcasting.data.selection.SkillSelectionManager;
 import io.redspace.skillcasting.network.SkillcastingNetwork;
 import io.redspace.skillcasting.registry.SkillcastingAttachments;
 import io.redspace.skillcasting.registry.SkillcastingDataComponents;
@@ -19,6 +21,7 @@ import io.redspace.skillcasting.util.SkillcastingUtils;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
@@ -167,11 +170,22 @@ public final class SkillcastingEvents {
             event.setCanceled(true);
             return;
         }
-        if (isCastingImplement) {
-            if (event.getEntity() instanceof ServerPlayer serverPlayer) {
-                SkillcastingManager.attemptInitiateFromSelection(CasterRef.entity(serverPlayer));
-            }
+        if (isCastingImplement && castSelection(event.getEntity())) {
             event.setCancellationResult(InteractionResult.CONSUME);
+            event.setCanceled(true);
         }
+    }
+
+    private static boolean castSelection(Player player) {
+        if (player instanceof ServerPlayer) {
+            return SkillcastingManager.attemptInitiateFromSelection(CasterRef.entity(player));
+        }
+        // client prediction
+        SkillSelectionManager.SelectionOption selected = SkillcastingData.get(player).selectionManager().getSelection();
+        if (selected == null) {
+            return false;
+        }
+        CastContext context = SkillcastingManager.buildCastContext(CasterRef.entity(player), selected.skillData().getHolder(), selected.getLevel(), selected.castSource());
+        return context.skill().value().canBeCastBy(context).isSuccess();
     }
 }
