@@ -1,6 +1,6 @@
 package io.redspace.skillcasting.data.selection;
 
-import io.redspace.skillcasting.api.event.GatherSkillSelectionEvent;
+import io.redspace.skillcasting.event.GatherSkillSelectionEvent;
 import io.redspace.skillcasting.data.AbstractSkill;
 import io.redspace.skillcasting.data.cast.CastSource;
 import io.redspace.skillcasting.data.skill.ISkillContainer;

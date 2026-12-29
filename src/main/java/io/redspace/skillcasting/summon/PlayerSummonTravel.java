@@ -1,6 +1,6 @@
 package io.redspace.skillcasting.summon;
 
-import io.redspace.skillcasting.api.event.SummonEvent;
+import io.redspace.skillcasting.event.SummonEvent;
 import io.redspace.skillcasting.data.cast.CasterId;
 import io.redspace.skillcasting.data.cast.CasterRef;
 import io.redspace.skillcasting.registry.SkillcastingAttachments;

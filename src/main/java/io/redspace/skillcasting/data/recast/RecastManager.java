@@ -2,7 +2,7 @@ package io.redspace.skillcasting.data.recast;
 
 import com.mojang.serialization.Codec;
 import io.redspace.skillcasting.Skillcasting;
-import io.redspace.skillcasting.api.event.SkillRecastEvent;
+import io.redspace.skillcasting.event.SkillRecastEvent;
 import io.redspace.skillcasting.data.CastContext;
 import io.redspace.skillcasting.data.cast.CasterRef;
 import io.redspace.skillcasting.data.AbstractSkill;

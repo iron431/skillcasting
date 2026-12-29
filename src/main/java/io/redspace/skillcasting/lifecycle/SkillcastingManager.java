@@ -1,9 +1,9 @@
 package io.redspace.skillcasting.lifecycle;
 
-import io.redspace.skillcasting.api.event.BuildCastContextEvent;
-import io.redspace.skillcasting.api.event.BuildCooldownEvent;
-import io.redspace.skillcasting.api.event.SkillCastEvent;
-import io.redspace.skillcasting.api.event.SkillRecastEvent;
+import io.redspace.skillcasting.event.BuildCastContextEvent;
+import io.redspace.skillcasting.event.BuildCooldownEvent;
+import io.redspace.skillcasting.event.SkillCastEvent;
+import io.redspace.skillcasting.event.SkillRecastEvent;
 import io.redspace.skillcasting.cooldown.CooldownInstance;
 import io.redspace.skillcasting.data.AbstractSkill;
 import io.redspace.skillcasting.data.CastContext;

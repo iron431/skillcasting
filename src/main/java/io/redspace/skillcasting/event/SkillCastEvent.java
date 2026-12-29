@@ -1,4 +1,4 @@
-package io.redspace.skillcasting.api.event;
+package io.redspace.skillcasting.event;
 
 import io.redspace.skillcasting.data.CastContext;
 import io.redspace.skillcasting.data.cast.CastEndReason;
