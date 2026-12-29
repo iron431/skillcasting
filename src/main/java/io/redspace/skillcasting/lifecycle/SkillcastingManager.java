@@ -326,6 +326,10 @@ public final class SkillcastingManager {
         }
     }
 
+    public static void syncCooldowns(CasterRef caster) {
+        SkillcastingNetwork.syncAllCooldowns(caster, caster.skillcastingData());
+    }
+
     private static void track(CasterRef caster) {
         TRACKED.put(caster.id(), caster);
     }

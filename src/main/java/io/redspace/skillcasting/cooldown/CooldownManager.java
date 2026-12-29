@@ -47,6 +47,10 @@ public final class CooldownManager {
         addCooldown(SkillcastingRegistries.SKILL_REGISTRY.wrapAsHolder(skill), instance);
     }
 
+    public void removeCooldown(Holder<AbstractSkill> skill) {
+        cooldowns.remove(skill);
+    }
+
     public boolean isOnCooldown(Holder<AbstractSkill> skill) {
         CooldownInstance instance = cooldowns.get(skill);
         return instance != null && !instance.isFinished();
