@@ -8,7 +8,7 @@
 
 [Curseforge Page](https://www.curseforge.com/minecraft/mc-mods/skillcasting)
 
-Library providing a unified framework for ARPG-style Skillcast abilities, used by [Iron's Spells 'n Spellbooks](https://www.curseforge.com/minecraft/mc-mods/irons-spells-n-spellbooks).
+Library providing a unified framework for ARPG-style Skillcast abilities
 
 ## Dependency Setup
 Add the maven and the dependency to your `build.gradle`. Skillcasting also needs [Player Animator](https://modrinth.com/mod/playeranimator).
@@ -34,8 +34,6 @@ dependencies {
     implementation "dev.kosmx.player-anim:player-animation-lib-forge:${player_animator_version}"
 }
 ```
-
-Versions read `<minecraft>-<major>.<minor>.<patch>`. A change that breaks the API raises the major version.
 
 ## General
 
