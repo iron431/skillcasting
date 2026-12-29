@@ -226,11 +226,14 @@ public final class SkillcastingManager {
         int elapsed = active.elapsedTicks(gameTime);
         if (castType == CastType.CONTINUOUS) {
             int interval = Math.max(1, skill.continuousInterval());
-            if (elapsed % interval == 0) {
+            if (elapsed % interval == 0 && data.getActiveCast() == active) {
                 onCast(castContext);
             }
+            if (data.getActiveCast() != active) {
+                return;
+            }
         }
-        if (elapsed + 1 >= active.durationTicks()) {
+        if (elapsed >= active.durationTicks()) {
             if (castType == CastType.LONG) {
                 onCast(castContext);
             }
