@@ -3,6 +3,7 @@ plugins {
     id 'idea'
     id 'maven-publish'
     id 'net.neoforged.moddev' version '2.0.141'
+    id 'me.modmuss50.mod-publish-plugin' version '2.1.1'
 }
 
 version = mod_version
@@ -116,6 +117,38 @@ publishing {
                 basic(BasicAuthentication)
             }
         }
+    }
+}
+
+publishMods {
+    def loader = "neoforge"
+    def projectCurseforge = "1889714"
+    def projectModrinth = "Dd3wquSy"
+    def slug = "skillcasting"
+    def latestChangesContent = project.file("LATEST_CHANGES.MD").text
+
+    displayName = "${mod_id}-${mod_version}"
+    changelog = latestChangesContent.trim()
+    // STABLE | BETA | ALPHA
+    type = STABLE
+    modLoaders.add(loader)
+    file = tasks.jar.archiveFile
+
+    curseforge {
+        accessToken = System.getenv("CURSEFORGE_PUBLISH")
+        projectId = projectCurseforge
+        projectSlug = slug
+        minecraftVersions.add(minecraft_version)
+        client = true
+        server = true
+        requires("playeranimator")
+    }
+    modrinth {
+        accessToken = System.getenv("MODRINTH_PUBLISH")
+        projectId = projectModrinth
+        minecraftVersions.add(minecraft_version)
+        environment = CLIENT_AND_SERVER
+        requires("playeranimator")
     }
 }
 
