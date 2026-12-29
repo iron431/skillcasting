@@ -1,4 +1,5 @@
 {
+  "attribute.skillcasting.summon_damage": "Dégâts d'Invocation",
   "ui.skillcasting.summon_despawn_message": "%s s'est dissipé de ce monde.",
   "tooltip.skillcasting.press_to_cast_active": "[%s] pour lancer",
   "ui.skillcasting.cast_error_target": "Cette compétence nécessite une cible.",

@@ -2,6 +2,8 @@
   "attribute.skillcasting.cast_time_reduction": "Cast Time Reduction",
   "attribute.skillcasting.cooldown_reduction": "Cooldown Reduction",
   "attribute.skillcasting.casting_movespeed": "Casting Movement Speed",
+  "attribute.skillcasting.summon_damage": "Summon Damage",
+  "attribute.skillcasting.summon_health": "Summon Health",
   "key.skillcasting.group_1": "Skillcasting",
   "key.skillcasting.group_2": "Skillcasting Quick Cast",
   "key.skillcasting.skill_wheel": "Open Skill Wheel",

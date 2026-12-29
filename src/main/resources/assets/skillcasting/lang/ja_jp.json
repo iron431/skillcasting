@@ -1,4 +1,5 @@
 {
+  "attribute.skillcasting.summon_damage": "召喚した物のダメージ",
   "ui.skillcasting.summon_despawn_message": "%sはこの世から消えてしまった",
   "tooltip.skillcasting.press_to_cast_active": "[%s] をキャストする",
   "ui.skillcasting.cast_error_target": "このスキルにはターゲットが必要だ。",

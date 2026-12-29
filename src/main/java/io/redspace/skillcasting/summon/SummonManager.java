@@ -1,5 +1,6 @@
 package io.redspace.skillcasting.summon;
 
+import io.redspace.skillcasting.Skillcasting;
 import io.redspace.skillcasting.api.event.SummonEvent;
 import io.redspace.skillcasting.data.CastContext;
 import io.redspace.skillcasting.data.cast.CasterId;
@@ -9,6 +10,7 @@ import io.redspace.skillcasting.data.recast.RecastInstance;
 import io.redspace.skillcasting.data.recast.RecastResult;
 import io.redspace.skillcasting.network.SyncSummonDataPacket;
 import io.redspace.skillcasting.registry.SkillcastingAttachments;
+import io.redspace.skillcasting.registry.SkillcastingAttributes;
 import io.redspace.skillcasting.registry.SkillcastingComponentTypes;
 import io.redspace.skillcasting.relation.Allyship;
 import io.redspace.skillcasting.util.SkillcastingUtils;
@@ -21,6 +23,8 @@ import net.minecraft.util.Unit;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.GameRules;
 import net.neoforged.bus.api.EventPriority;
@@ -57,6 +61,9 @@ public final class SummonManager {
         }
         Entity created = spawn.getSummon();
         created.setData(SkillcastingAttachments.SUMMON_DATA, new SummonData(ownerId, isPlayerOwner(ownerId, owner, created.getServer()), spawn.getLifetime()));
+        if (owner.get() instanceof LivingEntity summoner && created instanceof LivingEntity living) {
+            applySummonHealth(summoner, living);
+        }
         if (!castContext.level().addFreshEntity(created)) {
             return null;
         }
@@ -65,6 +72,14 @@ public final class SummonManager {
         SkillcastingUtils.attachToContext(created, castContext);
         NeoForge.EVENT_BUS.post(new SummonEvent.Bound(created, ownerId, new SummonEvent.Bound.Cast(castContext)));
         return created;
+    }
+
+    private static void applySummonHealth(LivingEntity summoner, LivingEntity summon) {
+        float healthShare = summon.getHealth() / summon.getMaxHealth();
+        double bonus = summoner.getAttributeValue(SkillcastingAttributes.SUMMON_HEALTH) - 1;
+        summon.getAttribute(Attributes.MAX_HEALTH).addOrReplacePermanentModifier(
+                new AttributeModifier(Skillcasting.id("summon_health"), bonus, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+        summon.setHealth(healthShare * summon.getMaxHealth());
     }
 
     public static void setOwner(Entity summon, CasterId ownerId) {
@@ -214,6 +229,14 @@ public final class SummonManager {
         boolean summonInvolved = SummonHelper.getOwner(summon) != null || SummonHelper.findSummonSource(source) != null;
         if (summonInvolved && !source.is(DamageTypeTags.BYPASSES_INVULNERABILITY) && !Allyship.canHurt(source, summon)) {
             event.setCanceled(true);
+        }
+    }
+
+    @SubscribeEvent
+    public static void applySummonDamage(LivingIncomingDamageEvent event) {
+        Entity summon = SummonHelper.findSummonSource(event.getSource());
+        if (summon != null && SummonHelper.getOwner(summon) instanceof LivingEntity summoner) {
+            event.setAmount(event.getAmount() * (float) summoner.getAttributeValue(SkillcastingAttributes.SUMMON_DAMAGE));
         }
     }
 

@@ -1,4 +1,5 @@
 {
+  "attribute.skillcasting.summon_damage": "Evoca danno",
   "ui.skillcasting.summon_despawn_message": "%s è scomparso da questo mondo.",
   "tooltip.skillcasting.press_to_cast_active": "[%s] da trasmettere",
   "ui.skillcasting.cast_error_target": "Questa abilità richiede un bersaglio.",

@@ -34,4 +34,8 @@ public final class SkillcastingAttributes {
             () -> (new PercentageAttribute("attribute.skillcasting.cooldown_reduction", 1.0D, -100.0D, 100.0D).setSyncable(true)));
     public static final DeferredHolder<Attribute, Attribute> CASTING_MOVESPEED = ATTRIBUTES.register("casting_movespeed",
             () -> (new PercentageAttribute("attribute.skillcasting.casting_movespeed", 1, 0, 100.0D).setSyncable(true)));
+    public static final DeferredHolder<Attribute, Attribute> SUMMON_DAMAGE = ATTRIBUTES.register("summon_damage",
+            () -> (new PercentageAttribute("attribute.skillcasting.summon_damage", 1.0D, -100, 100.0D).setSyncable(true)));
+    public static final DeferredHolder<Attribute, Attribute> SUMMON_HEALTH = ATTRIBUTES.register("summon_health",
+            () -> (new PercentageAttribute("attribute.skillcasting.summon_health", 1.0D, -100, 100.0D).setSyncable(true)));
 }

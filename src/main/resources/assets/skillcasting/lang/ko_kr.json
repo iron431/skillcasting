@@ -1,4 +1,5 @@
 {
+  "attribute.skillcasting.summon_damage": "소환 피해",
   "ui.skillcasting.summon_despawn_message": "%s이(가) 이 세계에서 사라졌습니다.",
   "tooltip.skillcasting.press_to_cast_active": "[%s] 시전",
   "ui.skillcasting.cast_error_target": "이 스킬은 대상이 필요합니다.",

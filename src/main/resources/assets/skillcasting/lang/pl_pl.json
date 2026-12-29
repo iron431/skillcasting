@@ -1,4 +1,5 @@
 {
+  "attribute.skillcasting.summon_damage": "Obrażenia Przyzwańców",
   "ui.skillcasting.summon_despawn_message": "%s zniknął z tego świata.",
   "tooltip.skillcasting.press_to_cast_active": "[%s], aby użyć umiejętności",
   "ui.skillcasting.cast_error_target": "Ta umiejętność wymaga celu.",
