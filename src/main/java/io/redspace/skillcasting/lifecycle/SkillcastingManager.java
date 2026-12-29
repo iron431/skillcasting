@@ -113,6 +113,10 @@ public final class SkillcastingManager {
             endCast(caster, skillcastingData, skillcastingData.getActiveCast(), CastEndReason.INTERRUPTED);
         }
 
+        // interrupts item usage
+        if (caster.get() instanceof ServerPlayer player) {
+            player.stopUsingItem();
+        }
         skillcastingData.activateCast(new ActiveCast(castContext));
         skill.onServerCastStart(castContext);
         castContext.components().markAllSyncedDirty();
