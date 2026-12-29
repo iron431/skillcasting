@@ -53,12 +53,15 @@ public final class SkillcastingInputEvents {
     }
 
     @SubscribeEvent
-    public static void onUseInput(InputEvent.InteractionKeyMappingTriggered event) {
+    public static void onInteractionInput(InputEvent.InteractionKeyMappingTriggered event) {
         if (event.isUseItem()) {
             if (ClientSkillCastHelper.shouldSuppressRightClicks()) {
                 event.setSwingHand(false);
                 event.setCanceled(true);
             }
+        } else if (event.isAttack() && SkillcastingData.get(Minecraft.getInstance().player).isCasting()) {
+            event.setSwingHand(false);
+            event.setCanceled(true);
         }
     }
 
