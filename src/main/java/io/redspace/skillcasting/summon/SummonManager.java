@@ -246,6 +246,12 @@ public final class SummonManager {
                 ? new SummonEvent.Bound.Assigned()
                 : new SummonEvent.Bound.Transferred(previousOwner);
         NeoForge.EVENT_BUS.post(new SummonEvent.Bound(summon, ownerId, source));
+        if (ownerId instanceof CasterId.Entity entityId) {
+            ServerPlayer player = findListedPlayer(summon.getServer(), entityId);
+            if (player != null && player.level() != summon.level()) {
+                PlayerSummonTravel.sendToOwner(player, summon);
+            }
+        }
     }
 
     private static void end(Entity summon, SummonData data, SummonEvent.Ended.Reason reason) {

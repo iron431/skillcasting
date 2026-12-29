@@ -69,23 +69,31 @@ final class PlayerSummonTravel {
     private static void store(ServerPlayer player) {
         // vanilla carries the player's vehicle and its passengers itself
         Entity root = player.getRootVehicle();
-        StoredSummons stored = player.getData(SkillcastingAttachments.STORED_SUMMONS);
         for (Entity summon : SummonHelper.getSummons(player.server, CasterId.entity(player))) {
             if (summon.isRemoved() || summon == root || root.hasIndirectPassenger(summon)) {
                 continue;
             }
-            // Entity.save refuses a passenger, so ask the type instead
-            if (!summon.getType().canSerialize()) {
-                SummonManager.unsummon(summon, SummonEvent.Ended.Reason.LEFT_BEHIND);
-                continue;
-            }
-            summon.stopRiding();
-            summon.ejectPassengers();
-            CompoundTag tag = new CompoundTag();
-            summon.save(tag);
-            stored.add(tag);
-            summon.remove(Entity.RemovalReason.UNLOADED_WITH_PLAYER);
+            store(player, summon);
         }
+    }
+
+    private static void store(ServerPlayer player, Entity summon) {
+        // Entity.save refuses a passenger, so ask the type instead
+        if (!summon.getType().canSerialize()) {
+            SummonManager.unsummon(summon, SummonEvent.Ended.Reason.LEFT_BEHIND);
+            return;
+        }
+        summon.stopRiding();
+        summon.ejectPassengers();
+        CompoundTag tag = new CompoundTag();
+        summon.save(tag);
+        player.getData(SkillcastingAttachments.STORED_SUMMONS).add(tag);
+        summon.remove(Entity.RemovalReason.UNLOADED_WITH_PLAYER);
+    }
+
+    static void sendToOwner(ServerPlayer owner, Entity summon) {
+        store(owner, summon);
+        PENDING_RESTORES.add(owner);
     }
 
     private static void restore(ServerPlayer player) {
