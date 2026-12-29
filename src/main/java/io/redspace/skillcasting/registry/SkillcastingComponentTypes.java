@@ -274,6 +274,30 @@ public final class SkillcastingComponentTypes {
                     .synced(ByteBufCodecs.INT)
                     .build());
 
+    public static final DeferredHolder<ComponentType<?>, ComponentType<Float>> SUMMON_HEALTH =
+            COMPONENT_TYPES.register("summon_health", () -> ComponentType.<Float>builder()
+                    .persisted(Codec.FLOAT)
+                    .synced(ByteBufCodecs.FLOAT)
+                    .build());
+
+    public static final DeferredHolder<ComponentType<?>, ComponentType<Float>> CONSTRUCT_HEALTH =
+            COMPONENT_TYPES.register("construct_health", () -> ComponentType.<Float>builder()
+                    .persisted(Codec.FLOAT)
+                    .synced(ByteBufCodecs.FLOAT)
+                    .build());
+
+    public static final DeferredHolder<ComponentType<?>, ComponentType<Float>> SUMMON_ATTACK_DAMAGE =
+            COMPONENT_TYPES.register("summon_attack_damage", () -> ComponentType.<Float>builder()
+                    .persisted(Codec.FLOAT)
+                    .synced(ByteBufCodecs.FLOAT)
+                    .build());
+
+    public static final DeferredHolder<ComponentType<?>, ComponentType<Integer>> SUMMON_COUNT =
+            COMPONENT_TYPES.register("summon_count", () -> ComponentType.<Integer>builder()
+                    .persisted(Codec.INT)
+                    .synced(ByteBufCodecs.INT)
+                    .build());
+
     public static final DeferredHolder<ComponentType<?>, ComponentType<Float>> CASTING_MOVESPEED_MULTIPLIER =
             COMPONENT_TYPES.register("casting_movespeed", () -> ComponentType.<Float>builder()
                     .synced(ByteBufCodecs.FLOAT)
