@@ -88,14 +88,14 @@ public final class VirtualCasterManager {
         });
     }
 
-    public static void clear(Level level) {
+    static void clear(Level level) {
         Map<UUID, VirtualCaster> casters = (level.isClientSide() ? CLIENT : SERVER).remove(level.dimension());
         if (casters != null) {
             casters.values().forEach(VirtualCaster::markRemoved);
         }
     }
 
-    public static void clearAll() {
+    static void clearAll() {
         // fixme: this assumes held virtual casters get removed automatically (ie level close)
         SERVER.clear();
         CLIENT.clear();

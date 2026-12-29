@@ -185,7 +185,7 @@ public final class SkillcastingManager {
         }
     }
 
-    public static void serverTick() {
+    static void serverTick() {
         for (Map.Entry<CasterId, CasterRef> entry : TRACKED.entrySet()) {
             CasterId id = entry.getKey();
             CasterRef caster = entry.getValue();
@@ -210,7 +210,7 @@ public final class SkillcastingManager {
         VirtualCasterManager.tickServer();
     }
 
-    public static void serverStopped() {
+    static void serverStopped() {
         TRACKED.clear();
     }
 
