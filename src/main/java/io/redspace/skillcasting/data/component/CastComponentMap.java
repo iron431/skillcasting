@@ -7,6 +7,7 @@ import io.netty.buffer.ByteBuf;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.ResourceLocation;
+import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.HashMap;
@@ -110,6 +111,7 @@ public class CastComponentMap {
         return components.containsKey(type);
     }
 
+    @ApiStatus.Internal
     public Map<ComponentType<?>, Object> popDirtySync() {
         Map<ComponentType<?>, Object> dirty = new HashMap<>(toSync.size());
         for (ComponentType<?> type : toSync) {
@@ -122,6 +124,7 @@ public class CastComponentMap {
     /**
      * Synced component types removed since the last pop. Paired with {@link #popDirtySync()} when building a sync packet.
      */
+    @ApiStatus.Internal
     public Set<ComponentType<?>> popDirtyRemovals() {
         Set<ComponentType<?>> removed = new HashSet<>(toSyncRemoval);
         toSyncRemoval.clear();
@@ -142,6 +145,7 @@ public class CastComponentMap {
         this.components.putAll(map.components);
     }
 
+    @ApiStatus.Internal
     public void markAllSyncedDirty() {
         for (ComponentType<?> type : components.keySet()) {
             if (type.isSynced()) {

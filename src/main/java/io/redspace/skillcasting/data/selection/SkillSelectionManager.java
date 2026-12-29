@@ -15,6 +15,7 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.common.NeoForge;
+import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -56,6 +57,7 @@ public final class SkillSelectionManager {
         return skillSelection;
     }
 
+    @ApiStatus.Internal
     public void refresh(Player player) {
         if (player == null || player.level().isClientSide()) {
             return;
@@ -91,6 +93,7 @@ public final class SkillSelectionManager {
         }
     }
 
+    @ApiStatus.Internal
     public synchronized void replaceFrom(SkillSelectionManager other) {
         options.clear();
         for (SelectionOption option : other.options) {
@@ -213,6 +216,7 @@ public final class SkillSelectionManager {
     /**
      * Server-side application of a client-sent selection. Validates against the current option list.
      */
+    @ApiStatus.Internal
     public boolean applySelection(SkillSelection incoming) {
         if (incoming.isEmpty() || !isValidSelection(incoming)) {
             return false;

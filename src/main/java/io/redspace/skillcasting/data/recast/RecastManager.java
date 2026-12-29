@@ -109,11 +109,13 @@ public final class RecastManager {
         return recasts;
     }
 
+    @ApiStatus.Internal
     public void replaceFrom(RecastManager other) {
         recasts.clear();
         recasts.putAll(other.recasts);
     }
 
+    @ApiStatus.Internal
     public void replaceFrom(Map<Holder<AbstractSkill>, RecastInstance> synced) {
         recasts.clear();
         recasts.putAll(synced);

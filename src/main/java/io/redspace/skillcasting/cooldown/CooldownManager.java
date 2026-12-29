@@ -29,11 +29,13 @@ public final class CooldownManager {
         return Map.copyOf(cooldowns);
     }
 
+    @ApiStatus.Internal
     public void replaceFrom(CooldownManager other) {
         cooldowns.clear();
         cooldowns.putAll(other.cooldowns);
     }
 
+    @ApiStatus.Internal
     public void replaceFrom(Map<Holder<AbstractSkill>, CooldownInstance> synced) {
         cooldowns.clear();
         cooldowns.putAll(synced);

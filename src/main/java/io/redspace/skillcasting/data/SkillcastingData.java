@@ -68,6 +68,7 @@ public final class SkillcastingData {
         return activeCast != null;
     }
 
+    @ApiStatus.Internal
     public void tick(CasterRef caster) {
         cooldowns.tick();
         recasts.tick(caster);

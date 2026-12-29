@@ -5,6 +5,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.attachment.AttachmentHolder;
+import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.UUID;
@@ -63,6 +64,7 @@ public final class VirtualCaster extends AttachmentHolder {
         return removed;
     }
 
+    @ApiStatus.Internal
     public void markRemoved() {
         this.removed = true;
     }
