@@ -46,7 +46,7 @@ public record SyncAllRecastsPacket(CasterId casterId, Map<Holder<AbstractSkill>,
             if (data == null) {
                 return;
             }
-            data.applySyncedRecasts(packet.entries);
+            data.recasts().replaceFrom(packet.entries);
         });
     }
 

@@ -40,7 +40,7 @@ public record SyncAllCooldownsPacket(CasterId casterId,
             }
             SkillcastingData data = caster.skillcastingData();
             if (data != null) {
-                data.applySyncedCooldowns(packet.cooldowns);
+                data.cooldowns().replaceFrom(packet.cooldowns);
             }
         });
     }

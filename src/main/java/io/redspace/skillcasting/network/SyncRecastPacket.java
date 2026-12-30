@@ -52,7 +52,7 @@ public record SyncRecastPacket(CasterId casterId, Holder<AbstractSkill> skill, @
             SkillcastingData data = caster.skillcastingData();
             if (data != null) {
                 Holder<AbstractSkill> skill = packet.skill();
-                data.applySyncedRecast(skill, packet.recast());
+                data.recasts().applySynced(skill, packet.recast());
             }
         });
     }

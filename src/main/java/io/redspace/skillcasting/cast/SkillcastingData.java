@@ -3,19 +3,14 @@ package io.redspace.skillcasting.cast;
 import io.redspace.skillcasting.skill.AbstractSkill;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import io.redspace.skillcasting.recast.RecastInstance;
 import io.redspace.skillcasting.recast.RecastManager;
-import io.redspace.skillcasting.cooldown.CooldownInstance;
 import io.redspace.skillcasting.cooldown.CooldownManager;
 import io.redspace.skillcasting.registry.SkillcastingAttachments;
 import io.redspace.skillcasting.selection.SkillSelection;
 import io.redspace.skillcasting.selection.SkillSelectionManager;
-import net.minecraft.core.Holder;
 import net.neoforged.neoforge.attachment.IAttachmentHolder;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.Nullable;
-
-import java.util.Map;
 
 public final class SkillcastingData {
     public static final Codec<SkillcastingData> CODEC = RecordCodecBuilder.create(builder -> builder.group(
@@ -84,26 +79,6 @@ public final class SkillcastingData {
 
     public SkillSelectionManager selectionManager() {
         return selectionManager;
-    }
-
-    @ApiStatus.Internal
-    public void applySyncedCooldowns(Map<Holder<AbstractSkill>, CooldownInstance> synced) {
-        cooldowns.replaceFrom(synced);
-    }
-
-    @ApiStatus.Internal
-    public void applySyncedRecasts(Map<Holder<AbstractSkill>, RecastInstance> syncedRecasts) {
-        recasts.replaceFrom(syncedRecasts);
-    }
-
-    @ApiStatus.Internal
-    public void applySyncedCooldown(Holder<AbstractSkill> skill, @Nullable CooldownInstance instance) {
-        cooldowns.applySynced(skill, instance);
-    }
-
-    @ApiStatus.Internal
-    public void applySyncedRecast(Holder<AbstractSkill> skill, @Nullable RecastInstance instance) {
-        recasts.applySynced(skill, instance);
     }
 
     @Nullable

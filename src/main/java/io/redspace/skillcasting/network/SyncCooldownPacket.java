@@ -51,7 +51,7 @@ public record SyncCooldownPacket(CasterId casterId, Holder<AbstractSkill> skill,
             }
             SkillcastingData data = caster.skillcastingData();
             if (data != null) {
-                data.applySyncedCooldown(packet.skill(), packet.cooldown());
+                data.cooldowns().applySynced(packet.skill(), packet.cooldown());
             }
         });
     }
