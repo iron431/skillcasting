@@ -1,10 +1,10 @@
 package io.redspace.skillcasting.summon;
 
-import io.redspace.skillcasting.data.CastContext;
-import io.redspace.skillcasting.data.SkillcastingData;
-import io.redspace.skillcasting.data.cast.CasterId;
-import io.redspace.skillcasting.data.cast.CasterRef;
-import io.redspace.skillcasting.data.recast.RecastInstance;
+import io.redspace.skillcasting.cast.CastContext;
+import io.redspace.skillcasting.cast.SkillcastingData;
+import io.redspace.skillcasting.cast.CasterId;
+import io.redspace.skillcasting.cast.CasterRef;
+import io.redspace.skillcasting.recast.RecastInstance;
 import io.redspace.skillcasting.registry.SkillcastingAttachments;
 import io.redspace.skillcasting.registry.SkillcastingComponentTypes;
 import net.minecraft.server.MinecraftServer;

@@ -1,6 +1,6 @@
 package io.redspace.skillcasting.mixin;
 
-import io.redspace.skillcasting.data.SkillcastingData;
+import io.redspace.skillcasting.cast.SkillcastingData;
 import net.bettercombat.api.CombatFlags;
 import net.minecraft.world.entity.player.Player;
 import org.spongepowered.asm.mixin.Mixin;

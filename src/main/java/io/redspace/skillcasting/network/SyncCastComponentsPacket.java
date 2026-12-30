@@ -1,14 +1,14 @@
 package io.redspace.skillcasting.network;
 
 import io.redspace.skillcasting.Skillcasting;
-import io.redspace.skillcasting.data.cast.CasterId;
-import io.redspace.skillcasting.data.cast.CasterRef;
-import io.redspace.skillcasting.data.component.CastComponentMap;
-import io.redspace.skillcasting.data.component.ComponentType;
-import io.redspace.skillcasting.data.recast.RecastInstance;
-import io.redspace.skillcasting.data.AbstractSkill;
-import io.redspace.skillcasting.data.cast.ActiveCast;
-import io.redspace.skillcasting.data.SkillcastingData;
+import io.redspace.skillcasting.cast.CasterId;
+import io.redspace.skillcasting.cast.CasterRef;
+import io.redspace.skillcasting.component.CastComponentMap;
+import io.redspace.skillcasting.component.ComponentType;
+import io.redspace.skillcasting.recast.RecastInstance;
+import io.redspace.skillcasting.skill.AbstractSkill;
+import io.redspace.skillcasting.cast.ActiveCast;
+import io.redspace.skillcasting.cast.SkillcastingData;
 import io.redspace.skillcasting.registry.SkillcastingRegistries;
 import net.minecraft.core.Holder;
 import net.minecraft.network.RegistryFriendlyByteBuf;

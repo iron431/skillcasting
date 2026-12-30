@@ -1,8 +1,8 @@
 package io.redspace.skillcasting.event;
 
-import io.redspace.skillcasting.data.cast.CastSource;
-import io.redspace.skillcasting.data.selection.SkillSelectionPriority;
-import io.redspace.skillcasting.data.skill.ISkillContainer;
+import io.redspace.skillcasting.cast.CastSource;
+import io.redspace.skillcasting.selection.SkillSelectionPriority;
+import io.redspace.skillcasting.container.ISkillContainer;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;

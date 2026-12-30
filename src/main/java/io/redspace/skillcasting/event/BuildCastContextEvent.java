@@ -1,6 +1,6 @@
 package io.redspace.skillcasting.event;
 
-import io.redspace.skillcasting.data.CastContext;
+import io.redspace.skillcasting.cast.CastContext;
 import net.neoforged.bus.api.Event;
 
 public abstract class BuildCastContextEvent extends Event {

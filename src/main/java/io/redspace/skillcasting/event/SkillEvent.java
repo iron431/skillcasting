@@ -1,7 +1,7 @@
 package io.redspace.skillcasting.event;
 
-import io.redspace.skillcasting.data.AbstractSkill;
-import io.redspace.skillcasting.data.CastContext;
+import io.redspace.skillcasting.skill.AbstractSkill;
+import io.redspace.skillcasting.cast.CastContext;
 import net.minecraft.core.Holder;
 import net.neoforged.bus.api.Event;
 

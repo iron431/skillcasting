@@ -2,9 +2,9 @@ package io.redspace.skillcasting.summon;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import io.redspace.skillcasting.data.cast.CasterRef;
-import io.redspace.skillcasting.data.recast.RecastInstance;
-import io.redspace.skillcasting.data.recast.RecastResult;
+import io.redspace.skillcasting.cast.CasterRef;
+import io.redspace.skillcasting.recast.RecastInstance;
+import io.redspace.skillcasting.recast.RecastResult;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.network.codec.ByteBufCodecs;

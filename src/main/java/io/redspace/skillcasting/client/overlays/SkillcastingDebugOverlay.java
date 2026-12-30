@@ -1,14 +1,14 @@
 package io.redspace.skillcasting.client.overlays;
 
-import io.redspace.skillcasting.data.component.ComponentType;
-import io.redspace.skillcasting.data.recast.RecastInstance;
-import io.redspace.skillcasting.data.AbstractSkill;
-import io.redspace.skillcasting.data.cast.CastType;
+import io.redspace.skillcasting.component.ComponentType;
+import io.redspace.skillcasting.recast.RecastInstance;
+import io.redspace.skillcasting.skill.AbstractSkill;
+import io.redspace.skillcasting.cast.CastType;
 import io.redspace.skillcasting.cooldown.CooldownInstance;
-import io.redspace.skillcasting.data.cast.ActiveCast;
-import io.redspace.skillcasting.data.SkillcastingData;
+import io.redspace.skillcasting.cast.ActiveCast;
+import io.redspace.skillcasting.cast.SkillcastingData;
 import io.redspace.skillcasting.registry.SkillcastingComponentTypes;
-import io.redspace.skillcasting.data.selection.SkillSelectionManager;
+import io.redspace.skillcasting.selection.SkillSelectionManager;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;

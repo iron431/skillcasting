@@ -1,8 +1,8 @@
 package io.redspace.skillcasting.summon;
 
 import io.redspace.skillcasting.event.SummonEvent;
-import io.redspace.skillcasting.data.cast.CasterId;
-import io.redspace.skillcasting.data.cast.CasterRef;
+import io.redspace.skillcasting.cast.CasterId;
+import io.redspace.skillcasting.cast.CasterRef;
 import io.redspace.skillcasting.registry.SkillcastingAttachments;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;

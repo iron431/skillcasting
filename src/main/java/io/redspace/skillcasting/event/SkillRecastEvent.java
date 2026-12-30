@@ -1,8 +1,8 @@
 package io.redspace.skillcasting.event;
 
-import io.redspace.skillcasting.data.CastContext;
-import io.redspace.skillcasting.data.recast.RecastInstance;
-import io.redspace.skillcasting.data.recast.RecastResult;
+import io.redspace.skillcasting.cast.CastContext;
+import io.redspace.skillcasting.recast.RecastInstance;
+import io.redspace.skillcasting.recast.RecastResult;
 import net.neoforged.bus.api.ICancellableEvent;
 
 public abstract class SkillRecastEvent extends SkillEvent {

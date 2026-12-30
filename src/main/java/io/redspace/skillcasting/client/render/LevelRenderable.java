@@ -1,9 +1,9 @@
 package io.redspace.skillcasting.client.render;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import io.redspace.skillcasting.data.cast.ActiveCast;
-import io.redspace.skillcasting.data.cast.CasterRef;
-import io.redspace.skillcasting.data.cast.EntityCasterRef;
+import io.redspace.skillcasting.cast.ActiveCast;
+import io.redspace.skillcasting.cast.CasterRef;
+import io.redspace.skillcasting.cast.EntityCasterRef;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.util.Mth;

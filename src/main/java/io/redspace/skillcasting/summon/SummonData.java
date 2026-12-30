@@ -2,7 +2,7 @@ package io.redspace.skillcasting.summon;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import io.redspace.skillcasting.data.cast.CasterId;
+import io.redspace.skillcasting.cast.CasterId;
 import io.redspace.skillcasting.registry.SkillcastingAttachments;
 import net.minecraft.world.entity.Entity;
 import org.jetbrains.annotations.Nullable;

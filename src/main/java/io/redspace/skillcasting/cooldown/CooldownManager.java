@@ -2,7 +2,7 @@ package io.redspace.skillcasting.cooldown;
 
 import com.mojang.serialization.Codec;
 import io.redspace.skillcasting.Skillcasting;
-import io.redspace.skillcasting.data.AbstractSkill;
+import io.redspace.skillcasting.skill.AbstractSkill;
 import io.redspace.skillcasting.registry.SkillcastingRegistries;
 import net.minecraft.core.Holder;
 import org.jetbrains.annotations.ApiStatus;

@@ -1,8 +1,8 @@
 package io.redspace.skillcasting.network;
 
 import io.redspace.skillcasting.Skillcasting;
-import io.redspace.skillcasting.data.cast.CasterId;
-import io.redspace.skillcasting.lifecycle.VirtualCasterManager;
+import io.redspace.skillcasting.cast.CasterId;
+import io.redspace.skillcasting.cast.VirtualCasterManager;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;

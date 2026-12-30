@@ -1,8 +1,8 @@
 package io.redspace.skillcasting.client.overlays;
 
 import io.redspace.skillcasting.Skillcasting;
-import io.redspace.skillcasting.data.cast.CastType;
-import io.redspace.skillcasting.data.SkillcastingData;
+import io.redspace.skillcasting.cast.CastType;
+import io.redspace.skillcasting.cast.SkillcastingData;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;

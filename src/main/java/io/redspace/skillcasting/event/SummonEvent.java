@@ -1,8 +1,8 @@
 package io.redspace.skillcasting.event;
 
-import io.redspace.skillcasting.data.CastContext;
-import io.redspace.skillcasting.data.cast.CasterId;
-import io.redspace.skillcasting.data.cast.CasterRef;
+import io.redspace.skillcasting.cast.CastContext;
+import io.redspace.skillcasting.cast.CasterId;
+import io.redspace.skillcasting.cast.CasterRef;
 import net.minecraft.world.entity.Entity;
 import net.neoforged.bus.api.Event;
 import net.neoforged.bus.api.ICancellableEvent;

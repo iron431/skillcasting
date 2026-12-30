@@ -1,7 +1,7 @@
 package io.redspace.skillcasting.relation;
 
 import io.redspace.skillcasting.config.SkillcastingServerConfig;
-import io.redspace.skillcasting.data.cast.CasterId;
+import io.redspace.skillcasting.cast.CasterId;
 import io.redspace.skillcasting.summon.SummonHelper;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;

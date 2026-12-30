@@ -1,7 +1,7 @@
 package io.redspace.skillcasting.registry;
 
 import io.redspace.skillcasting.Skillcasting;
-import io.redspace.skillcasting.data.SkillcastingData;
+import io.redspace.skillcasting.cast.SkillcastingData;
 import io.redspace.skillcasting.summon.StoredSummons;
 import io.redspace.skillcasting.summon.SummonData;
 import net.neoforged.bus.api.IEventBus;

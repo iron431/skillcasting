@@ -4,7 +4,7 @@ import com.mojang.logging.LogUtils;
 import io.redspace.skillcasting.client.SkillcastingClient;
 import io.redspace.skillcasting.config.SkillcastingClientConfig;
 import io.redspace.skillcasting.config.SkillcastingServerConfig;
-import io.redspace.skillcasting.lifecycle.SkillcastingEvents;
+import io.redspace.skillcasting.cast.SkillcastingEvents;
 import io.redspace.skillcasting.network.SkillcastingPayloads;
 import io.redspace.skillcasting.registry.SkillcastingAttachments;
 import io.redspace.skillcasting.registry.SkillcastingAttributes;

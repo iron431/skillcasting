@@ -1,9 +1,9 @@
 package io.redspace.skillcasting.client.render;
 
-import io.redspace.skillcasting.data.CastContext;
-import io.redspace.skillcasting.data.cast.CasterRef;
-import io.redspace.skillcasting.data.cast.ActiveCast;
-import io.redspace.skillcasting.data.SkillcastingData;
+import io.redspace.skillcasting.cast.CastContext;
+import io.redspace.skillcasting.cast.CasterRef;
+import io.redspace.skillcasting.cast.ActiveCast;
+import io.redspace.skillcasting.cast.SkillcastingData;
 import net.minecraft.client.Minecraft;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;

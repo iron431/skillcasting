@@ -1,8 +1,8 @@
 package io.redspace.skillcasting.event;
 
-import io.redspace.skillcasting.data.CastContext;
-import io.redspace.skillcasting.data.cast.CastEndReason;
-import io.redspace.skillcasting.data.cast.CastResult;
+import io.redspace.skillcasting.cast.CastContext;
+import io.redspace.skillcasting.cast.CastEndReason;
+import io.redspace.skillcasting.cast.CastResult;
 import net.minecraft.network.chat.Component;
 import net.neoforged.bus.api.ICancellableEvent;
 import org.jetbrains.annotations.Nullable;

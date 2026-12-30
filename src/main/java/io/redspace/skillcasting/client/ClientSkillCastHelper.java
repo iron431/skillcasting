@@ -1,6 +1,6 @@
 package io.redspace.skillcasting.client;
 
-import io.redspace.skillcasting.data.PlayableSound;
+import io.redspace.skillcasting.skill.PlayableSound;
 import net.minecraft.client.Minecraft;
 
 public final class ClientSkillCastHelper {

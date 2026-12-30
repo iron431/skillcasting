@@ -1,6 +1,6 @@
 package io.redspace.skillcasting.client.render;
 
-import io.redspace.skillcasting.data.selection.SkillSelectionManager;
+import io.redspace.skillcasting.selection.SkillSelectionManager;
 import net.minecraft.world.phys.Vec2;
 import org.jetbrains.annotations.ApiStatus;
 

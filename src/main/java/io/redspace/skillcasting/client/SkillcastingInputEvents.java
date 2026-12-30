@@ -2,10 +2,10 @@ package io.redspace.skillcasting.client;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import io.redspace.skillcasting.client.overlays.SkillWheelOverlay;
-import io.redspace.skillcasting.data.SkillcastingData;
+import io.redspace.skillcasting.cast.SkillcastingData;
 import io.redspace.skillcasting.network.ServerboundCastSelectedSkillPacket;
 import io.redspace.skillcasting.network.ServerboundQuickCastSkillPacket;
-import io.redspace.skillcasting.data.selection.SkillSelectionManager;
+import io.redspace.skillcasting.selection.SkillSelectionManager;
 import net.bettercombat.api.MinecraftClient_BetterCombat;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
