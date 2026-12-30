@@ -57,7 +57,6 @@ public final class SkillSelectionManager {
         return skillSelection;
     }
 
-    @ApiStatus.Internal
     public void refresh(Player player) {
         if (player == null || player.level().isClientSide()) {
             return;
