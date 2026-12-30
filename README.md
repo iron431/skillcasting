@@ -8,10 +8,15 @@
 
 [Curseforge Page](https://www.curseforge.com/minecraft/mc-mods/skillcasting)
 
-Library providing a unified framework for ARPG-style Skillcast abilities
+Library providing a unified framework for ARPG-style ability casting. Designed with Spellcasting, Weapon Skills, and Skill Trees in mind, with a generic backbone to support even more.
+
+Supports player, entity, block entity, and in-world cast sources. Provides cooldown system, recast system, player and mob animations (Bedrock/Geckolib format), summoned mob system, ally and friendly fire detection. Utilities and helpers for targeting, raycasting, rendering ability effects, and more.
+
+Includes unified skill bar, skill wheel, cast bar, and quick cast keybinds, populated from equipped items or custom sources. Cast stats (damage, range, cast time, etc.) are stored as per-cast components, modifiable through events and attributes.
 
 ## Dependency Setup
 Add the maven and the dependency to your `build.gradle`. Skillcasting also needs [Player Animator](https://modrinth.com/mod/playeranimator).
+See https://iron.wiki/developers/ for using the API, or https://iron.wiki/porting-4.0/ for porting 3.0 API Spells 'n Spellbooks mods 
 
 ```groovy
 repositories {
