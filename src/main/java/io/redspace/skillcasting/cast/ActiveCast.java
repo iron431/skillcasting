@@ -24,6 +24,15 @@ public class ActiveCast {
         return startedAtGameTime;
     }
 
+    // a cast cannot be cancelled on the tick it fires
+    public boolean canBeCancelled() {
+        return switch (context.skill().value().getCastType()) {
+            case INSTANT -> false;
+            case LONG -> remainingTicks(level().getGameTime()) > 0;
+            case CONTINUOUS -> true;
+        };
+    }
+
     public int durationTicks() {
         return context.getOrDefault(SkillcastingComponentTypes.CAST_TIME, 0);
     }

@@ -92,6 +92,10 @@ public final class SkillcastingManager {
             return false;
         }
         SkillcastingData skillcastingData = caster.skillcastingData();
+        ActiveCast existingCast = skillcastingData.getActiveCast();
+        if (existingCast != null && !existingCast.canBeCancelled()) {
+            return false;
+        }
         Holder<AbstractSkill> skillHolder = castContext.skill();
         AbstractSkill skill = skillHolder.value();
         RecastManager recastManager = skillcastingData.recasts();
@@ -106,9 +110,7 @@ public final class SkillcastingManager {
             showActionBarMessage(caster, preEvent.getCancelMessage());
             return false;
         }
-        if (skillcastingData.getActiveCast() != null) {
-            endCast(caster, skillcastingData, skillcastingData.getActiveCast(), CastEndReason.INTERRUPTED);
-        }
+        cancelCast(caster, CastEndReason.INTERRUPTED);
 
         // interrupts item usage
         if (caster.get() instanceof ServerPlayer player) {
@@ -134,7 +136,7 @@ public final class SkillcastingManager {
         SkillcastingData skillcastingData = caster.skillcastingData();
         ActiveCast existingCast = skillcastingData.getActiveCast();
         if (existingCast != null && existingCast.context().skill().equals(skillHolder)) {
-            endCast(caster, skillcastingData, existingCast, CastEndReason.INTERRUPTED);
+            cancelCast(caster, CastEndReason.INTERRUPTED);
             return false;
         }
         CastContext castContext = buildCastContext(caster, skillHolder, baseLevel, castSource);
@@ -211,7 +213,7 @@ public final class SkillcastingManager {
             return;
         }
         ActiveCast active = caster.skillcastingData().getActiveCast();
-        if (active == null) {
+        if (active == null || !active.canBeCancelled()) {
             return;
         }
         endCast(caster, caster.skillcastingData(), active, reason);
@@ -222,7 +224,7 @@ public final class SkillcastingManager {
             return;
         }
         ActiveCast active = caster.skillcastingData().getActiveCast();
-        if (active == null) {
+        if (active == null || !active.canBeCancelled()) {
             return;
         }
         CastContext context = active.context();
