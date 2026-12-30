@@ -17,7 +17,6 @@ import io.redspace.skillcasting.resolver.FixedPositionResolver;
 import io.redspace.skillcasting.cast.SkillcastingManager;
 import io.redspace.skillcasting.registry.SkillcastingComponentTypes;
 import io.redspace.skillcasting.registry.SkillcastingRegistries;
-import io.redspace.skillcasting.util.SkillcastingUtils;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.SharedSuggestionProvider;
@@ -102,7 +101,7 @@ public class CastCommand {
     private static int castVirtual(CommandContext<CommandSourceStack> context, Holder<AbstractSkill> skill, int level, @Nullable Entity owner) {
         CommandSourceStack source = context.getSource();
         Vec3 direction = Vec3.directionFromRotation(source.getRotation());
-        return SkillcastingUtils.castAt(source.getLevel(), source.getPosition(), direction, skill, level, CastSource.COMMAND, owner).isPresent() ? 1 : 0;
+        return SkillcastingManager.castAt(source.getLevel(), source.getPosition(), direction, skill, level, CastSource.COMMAND, owner).isPresent() ? 1 : 0;
     }
 
     private static boolean cast(CommandSourceStack source, CasterRef caster, Holder<AbstractSkill> skill, int level, boolean absolute) {

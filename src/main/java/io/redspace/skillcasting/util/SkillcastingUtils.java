@@ -4,20 +4,14 @@ import io.redspace.skillcasting.skill.AbstractSkill;
 import io.redspace.skillcasting.cast.CastContext;
 import io.redspace.skillcasting.cast.ActiveCast;
 import io.redspace.skillcasting.cast.CastSource;
-import io.redspace.skillcasting.cast.CasterRef;
 import io.redspace.skillcasting.cast.PositionAnchor;
 import io.redspace.skillcasting.cast.PreventDismount;
-import io.redspace.skillcasting.cast.VirtualCaster;
-import io.redspace.skillcasting.cast.VirtualCasterRef;
 import io.redspace.skillcasting.component.TargetedEntitiesData;
 import io.redspace.skillcasting.container.ISkillContainer;
-import io.redspace.skillcasting.cast.SkillcastingManager;
-import io.redspace.skillcasting.cast.VirtualCasterManager;
 import io.redspace.skillcasting.registry.SkillcastingComponentTypes;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -29,7 +23,6 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
@@ -48,7 +41,6 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
-import java.util.function.Consumer;
 import java.util.function.Predicate;
 
 public final class SkillcastingUtils {
@@ -345,50 +337,6 @@ public final class SkillcastingUtils {
 
     public static boolean hasAnySkillContainers(ItemStack stack) {
         return stack.getComponents().stream().anyMatch(component -> component.value() instanceof ISkillContainer);
-    }
-
-    /**
-     * Helper for setting a mob's cast context and skillcast utilizing {@link AbstractSkill#setupAIContext(CastContext, Mob)} and {@link AbstractSkill#shouldAIStopCasting(CastContext, Mob, LivingEntity)}
-     *
-     * @param configure runs on the built context before the cast starts
-     * @return Whether cast is initiated
-     */
-    public static boolean initiateMobCast(Mob mob, Holder<AbstractSkill> skill, int skillLevel, @Nullable Consumer<CastContext> configure) {
-        CasterRef casterRef = CasterRef.entity(mob);
-        var castContext = SkillcastingManager.buildCastContext(casterRef, skill, skillLevel, CastSource.EMPTY);
-        if (mob.getTarget() != null && skill.value().shouldAIStopCasting(castContext, mob, mob.getTarget())) {
-            return false;
-        }
-        skill.value().setupAIContext(castContext, mob);
-        if (configure != null) {
-            configure.accept(castContext);
-        }
-        return SkillcastingManager.initiateCast(casterRef, castContext);
-    }
-
-    /**
-     * Casts a skill from a point, through a {@link VirtualCaster} that exists for this one cast, and acts for {@code owner}.
-     *
-     * @param configure runs on the built context before the cast starts
-     * @return the virtual caster, if the cast started
-     */
-    public static Optional<VirtualCasterRef> castAt(ServerLevel level, Vec3 position, Vec3 direction, Holder<AbstractSkill> skill, int skillLevel, CastSource source, @Nullable Entity owner, @Nullable Consumer<CastContext> configure) {
-        VirtualCasterRef caster = VirtualCasterManager.create(level, position, direction, owner);
-        CastContext castContext = SkillcastingManager.buildCastContext(caster, skill, skillLevel, source);
-        // a caster that lives for one cast cannot hold a recast window. it dies anyway though so.
-        castContext.remove(SkillcastingComponentTypes.RECAST_CONFIG);
-        if (configure != null) {
-            configure.accept(castContext);
-        }
-        if (!SkillcastingManager.initiateCast(caster, castContext)) {
-            VirtualCasterManager.discard(caster);
-            return Optional.empty();
-        }
-        return Optional.of(caster);
-    }
-
-    public static Optional<VirtualCasterRef> castAt(ServerLevel level, Vec3 position, Vec3 direction, Holder<AbstractSkill> skill, int skillLevel, CastSource source, @Nullable Entity owner) {
-        return castAt(level, position, direction, skill, skillLevel, source, owner, null);
     }
 
     public static float getCastRateSpeed(CastContext castContext) {

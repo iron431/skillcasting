@@ -20,11 +20,17 @@ import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForge;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Map;
+import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.Consumer;
 
 public final class SkillcastingManager {
     /**
@@ -138,6 +144,50 @@ public final class SkillcastingManager {
             return false;
         }
         return initiateCast(caster, castContext);
+    }
+
+    /**
+     * Helper for setting a mob's cast context and skillcast utilizing {@link AbstractSkill#setupAIContext(CastContext, Mob)} and {@link AbstractSkill#shouldAIStopCasting(CastContext, Mob, LivingEntity)}
+     *
+     * @param configure runs on the built context before the cast starts
+     * @return Whether cast is initiated
+     */
+    public static boolean initiateMobCast(Mob mob, Holder<AbstractSkill> skill, int skillLevel, @Nullable Consumer<CastContext> configure) {
+        CasterRef casterRef = CasterRef.entity(mob);
+        var castContext = buildCastContext(casterRef, skill, skillLevel, CastSource.EMPTY);
+        if (mob.getTarget() != null && skill.value().shouldAIStopCasting(castContext, mob, mob.getTarget())) {
+            return false;
+        }
+        skill.value().setupAIContext(castContext, mob);
+        if (configure != null) {
+            configure.accept(castContext);
+        }
+        return initiateCast(casterRef, castContext);
+    }
+
+    /**
+     * Casts a skill from a point, through a {@link VirtualCaster} that exists for this one cast, and acts for {@code owner}.
+     *
+     * @param configure runs on the built context before the cast starts
+     * @return the virtual caster, if the cast started
+     */
+    public static Optional<VirtualCasterRef> castAt(ServerLevel level, Vec3 position, Vec3 direction, Holder<AbstractSkill> skill, int skillLevel, CastSource source, @Nullable Entity owner, @Nullable Consumer<CastContext> configure) {
+        VirtualCasterRef caster = VirtualCasterManager.create(level, position, direction, owner);
+        CastContext castContext = buildCastContext(caster, skill, skillLevel, source);
+        // a caster that lives for one cast cannot hold a recast window. it dies anyway though so.
+        castContext.remove(SkillcastingComponentTypes.RECAST_CONFIG);
+        if (configure != null) {
+            configure.accept(castContext);
+        }
+        if (!initiateCast(caster, castContext)) {
+            VirtualCasterManager.discard(caster);
+            return Optional.empty();
+        }
+        return Optional.of(caster);
+    }
+
+    public static Optional<VirtualCasterRef> castAt(ServerLevel level, Vec3 position, Vec3 direction, Holder<AbstractSkill> skill, int skillLevel, CastSource source, @Nullable Entity owner) {
+        return castAt(level, position, direction, skill, skillLevel, source, owner, null);
     }
 
     private static void showActionBarMessage(CasterRef caster, @Nullable Component message) {
