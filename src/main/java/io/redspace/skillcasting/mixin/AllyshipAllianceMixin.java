@@ -12,8 +12,8 @@ public class AllyshipAllianceMixin {
     @Inject(method = "isAlliedTo(Lnet/minecraft/world/entity/Entity;)Z", at = @At("HEAD"), cancellable = true)
     private void allyAsRoots(Entity other, CallbackInfoReturnable<Boolean> cir) {
         Entity self = (Entity) (Object) this;
-        if (Allyship.decidesAlliance(self, other)) {
-            cir.setReturnValue(Allyship.alliedThroughOwners(self, other));
+        if (Allyship.shouldUseOwnerAlliance(self, other)) {
+            cir.setReturnValue(Allyship.areOwnersAllied(self, other));
         }
     }
 }

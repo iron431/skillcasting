@@ -99,7 +99,7 @@ public final class SkillcastingEvents {
     @SubscribeEvent
     public static void onLivingChangeTarget(LivingChangeTargetEvent event) {
         var newTarget = event.getNewAboutToBeSetTarget();
-        if (newTarget != null && !Allyship.allowsTargetChangeTo(event.getEntity(), newTarget)) {
+        if (newTarget != null && !Allyship.shouldAllowTargetChange(event.getEntity(), newTarget)) {
             event.setCanceled(true);
         }
     }

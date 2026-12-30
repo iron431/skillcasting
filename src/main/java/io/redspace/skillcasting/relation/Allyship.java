@@ -15,6 +15,7 @@ import net.minecraft.world.entity.TraceableEntity;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.scores.Team;
+import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.Nullable;
 
 // declared from friendliest to most hostile; the helpers compare by this order
@@ -89,15 +90,20 @@ public enum Allyship {
         return canHurt(actor, recipient);
     }
 
+    public static boolean isFriendlyFireBetween(@Nullable Entity actor, Entity recipient) {
+        return !canHurt(actor, recipient);
+    }
+
     public static boolean canHeal(@Nullable Entity actor, Entity recipient) {
         return allyshipBetween(actor, recipient).compareTo(NEUTRAL) <= 0;
     }
 
-    public static boolean canTarget(@Nullable Entity actor, Entity recipient) {
+    public static boolean isHostile(@Nullable Entity actor, Entity recipient) {
         return allyshipBetween(actor, recipient) == HOSTILE;
     }
 
-    public static boolean allowsTargetChangeTo(LivingEntity entity, LivingEntity newTarget) {
+    @ApiStatus.Internal
+    public static boolean shouldAllowTargetChange(LivingEntity entity, LivingEntity newTarget) {
         if (!SummonHelper.isSummon(entity) && SummonHelper.isSummon(newTarget) && newTarget instanceof Enemy) {
             boolean targetingEntity = newTarget instanceof Mob mob && entity.equals(mob.getTarget());
             if (!targetingEntity) {
@@ -108,7 +114,7 @@ public enum Allyship {
             // a summon may join a fight its owner is in
             boolean fighting = entity.getLastHurtMob() == newTarget || entity.getLastHurtByMob() == newTarget
                     || (resolveOwnerChain(entity) instanceof LivingEntity owner && (owner.getLastHurtMob() == newTarget || owner.getLastHurtByMob() == newTarget));
-            if (!canTarget(entity, newTarget) && !(fighting && canHurt(entity, newTarget))) {
+            if (!isHostile(entity, newTarget) && !(fighting && canHurt(entity, newTarget))) {
                 return false;
             }
         }
@@ -127,7 +133,8 @@ public enum Allyship {
         return entity;
     }
 
-    public static boolean decidesAlliance(Entity self, Entity other) {
+    @ApiStatus.Internal
+    public static boolean shouldUseOwnerAlliance(Entity self, Entity other) {
         if (!SummonHelper.isSummon(self) && !SummonHelper.isSummon(other)) {
             return false;
         }
@@ -140,7 +147,8 @@ public enum Allyship {
     }
 
     // summons are allied as their roots are
-    public static boolean alliedThroughOwners(Entity self, Entity other) {
+    @ApiStatus.Internal
+    public static boolean areOwnersAllied(Entity self, Entity other) {
         Entity selfRoot = resolveOwnerChain(self);
         Entity otherRoot = resolveOwnerChain(other);
         if (isSameOwner(selfRoot, otherRoot)) {
