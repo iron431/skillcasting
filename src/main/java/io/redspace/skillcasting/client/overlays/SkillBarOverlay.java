@@ -29,6 +29,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec2;
 import net.neoforged.neoforge.client.settings.KeyModifier;
 import org.apache.commons.lang3.StringUtils;
+import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.Nullable;
 import org.lwjgl.glfw.GLFW;
 
@@ -36,6 +37,7 @@ import java.util.Arrays;
 import java.util.Locale;
 import java.util.stream.Collectors;
 
+@ApiStatus.Internal
 public final class SkillBarOverlay implements LayeredDraw.Layer {
     public static final SkillBarOverlay instance = new SkillBarOverlay();
 

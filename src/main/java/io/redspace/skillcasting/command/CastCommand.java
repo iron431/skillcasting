@@ -30,9 +30,11 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.Nullable;
 
 
+@ApiStatus.Internal
 public class CastCommand {
     private static final Dynamic3CommandExceptionType ERROR_NO_BLOCK_ENTITY = new Dynamic3CommandExceptionType((x, y, z) -> Component.translatable("commands.skillcasting.cast.no_block_entity", x, y, z));
     private static final DynamicCommandExceptionType ERROR_UNKNOWN_SKILL = new DynamicCommandExceptionType(id -> Component.translatableEscape("commands.skillcasting.cast.unknown_skill", id));

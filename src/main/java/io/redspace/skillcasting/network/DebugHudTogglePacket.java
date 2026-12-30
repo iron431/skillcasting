@@ -7,8 +7,10 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
+import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 
+@ApiStatus.Internal
 public record DebugHudTogglePacket() implements CustomPacketPayload {
 
     public static final Type<DebugHudTogglePacket> TYPE = new Type<>(Skillcasting.id("debug_hud_toggle"));

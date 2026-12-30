@@ -10,8 +10,10 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
+import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 
+@ApiStatus.Internal
 public record VirtualCasterAddPacket(CasterId.Virtual id, Vec3 position, Vec3 forward, int ownerEntityId) implements CustomPacketPayload {
 
     public static final Type<VirtualCasterAddPacket> TYPE = new Type<>(Skillcasting.id("virtual_caster_add"));

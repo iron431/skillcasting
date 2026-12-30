@@ -13,9 +13,11 @@ import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.ApiStatus;
 
 import java.util.Optional;
 
+@ApiStatus.Internal
 public class IronPlayerAnimationData<T extends IAnimation> extends ModifierLayer<T> {
     IronsAdjustmentModifier adjustmentModifier;
     SpeedModifier speedModifier;

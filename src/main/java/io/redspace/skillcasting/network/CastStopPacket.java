@@ -16,8 +16,10 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
+import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 
+@ApiStatus.Internal
 public record CastStopPacket(CasterId casterId, Holder<AbstractSkill> skill, CastComponentMap components, CastEndReason castEndReason) implements CustomPacketPayload {
 
     public static final Type<CastStopPacket> TYPE = new Type<>(Skillcasting.id("cast_stop_packet"));

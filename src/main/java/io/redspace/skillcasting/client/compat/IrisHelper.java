@@ -2,10 +2,12 @@ package io.redspace.skillcasting.client.compat;
 
 import io.redspace.skillcasting.Skillcasting;
 import net.neoforged.fml.ModList;
+import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.Nullable;
 
 import java.lang.reflect.Method;
 
+@ApiStatus.Internal
 public final class IrisHelper {
     private static @Nullable Object irisApi;
     private static @Nullable Method isRenderingShadowPass;

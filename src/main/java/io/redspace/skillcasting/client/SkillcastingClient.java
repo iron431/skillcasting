@@ -8,7 +8,9 @@ import io.redspace.skillcasting.client.render.SkillcastClientTickManager;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
+import org.jetbrains.annotations.ApiStatus;
 
+@ApiStatus.Internal
 public final class SkillcastingClient {
     public static void register(IEventBus modEventBus, IEventBus neoForgeBus) {
         modEventBus.addListener(KeyMappings::register);

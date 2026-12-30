@@ -4,7 +4,9 @@ import io.redspace.skillcasting.Skillcasting;
 import io.redspace.skillcasting.client.SkillcastingClient;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
+import org.jetbrains.annotations.ApiStatus;
 
+@ApiStatus.Internal
 public final class OverlayRegistry {
     public static void register(RegisterGuiLayersEvent event) {
         event.registerBelow(VanillaGuiLayers.CROSSHAIR, Skillcasting.id("cast_bar"), CastBarOverlay.instance);

@@ -18,6 +18,7 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.InputEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.lwjgl.glfw.GLFW;
+import org.jetbrains.annotations.ApiStatus;
 
 import static io.redspace.skillcasting.client.keybinds.KeyMappings.CAST_SELECTED_SKILL_KEYMAP;
 import static io.redspace.skillcasting.client.keybinds.KeyMappings.QUICK_CAST_MAPPINGS;
@@ -25,6 +26,7 @@ import static io.redspace.skillcasting.client.keybinds.KeyMappings.SKILLBAR_SCRO
 import static io.redspace.skillcasting.client.keybinds.KeyMappings.SKILL_WHEEL_KEYMAP;
 import static io.redspace.skillcasting.client.keybinds.KeyMappings.SKILL_WHEEL_TOGGLE_KEYMAP;
 
+@ApiStatus.Internal
 public final class SkillcastingInputEvents {
     private static boolean showExpandedTooltip;
 

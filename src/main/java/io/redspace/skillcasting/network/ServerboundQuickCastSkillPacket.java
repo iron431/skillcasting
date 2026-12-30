@@ -8,7 +8,9 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
+import org.jetbrains.annotations.ApiStatus;
 
+@ApiStatus.Internal
 public record ServerboundQuickCastSkillPacket(int slot) implements CustomPacketPayload {
     public static final Type<ServerboundQuickCastSkillPacket> TYPE = new Type<>(Skillcasting.id("quick_cast_skill"));
     public static final StreamCodec<RegistryFriendlyByteBuf, ServerboundQuickCastSkillPacket> STREAM_CODEC = StreamCodec.of(

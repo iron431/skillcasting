@@ -3,7 +3,9 @@ package io.redspace.skillcasting.network;
 import io.redspace.skillcasting.Skillcasting;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
+import org.jetbrains.annotations.ApiStatus;
 
+@ApiStatus.Internal
 public final class SkillcastingPayloads {
 
     public static void register(RegisterPayloadHandlersEvent event) {

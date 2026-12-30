@@ -15,11 +15,13 @@ import io.redspace.skillcasting.cast.SkillcastingManager;
 import net.minecraft.core.Holder;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.network.PacketDistributor;
+import org.jetbrains.annotations.ApiStatus;
 
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
 
+@ApiStatus.Internal
 public final class SkillcastingNetwork {
     public static void syncSelection(ServerPlayer player, SkillcastingData data) {
         SyncSelectionPacket.sendToPlayer(player, data.selectionManager().copy());

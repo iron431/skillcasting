@@ -9,7 +9,9 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
+import org.jetbrains.annotations.ApiStatus;
 
+@ApiStatus.Internal
 public class ServerboundCancelSkillCastPacket implements CustomPacketPayload {
     public static final Type<ServerboundCancelSkillCastPacket> TYPE = new Type<>(Skillcasting.id("cancel_skill_cast"));
     public static final StreamCodec<RegistryFriendlyByteBuf, ServerboundCancelSkillCastPacket> STREAM_CODEC = StreamCodec.of((buf, packet) -> {

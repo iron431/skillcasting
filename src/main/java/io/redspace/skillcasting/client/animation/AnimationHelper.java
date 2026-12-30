@@ -15,10 +15,12 @@ import io.redspace.skillcasting.config.SkillcastingClientConfig;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
+import org.jetbrains.annotations.ApiStatus;
 
 public class AnimationHelper {
     public static ResourceLocation PLAYER_ANIMATION_RESOURCE = Skillcasting.id("animation");
 
+    @ApiStatus.Internal
     public static void initializePlayerAnimationFactory() {
         PlayerAnimationFactory.ANIMATION_DATA_FACTORY.registerFactory(PLAYER_ANIMATION_RESOURCE,
                 42, IronPlayerAnimationData::new);

@@ -13,11 +13,13 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
+import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.HashMap;
 import java.util.Map;
 
+@ApiStatus.Internal
 public record SyncAllCooldownsPacket(CasterId casterId,
                                      Map<Holder<AbstractSkill>, CooldownInstance> cooldowns) implements CustomPacketPayload {
     public static final CustomPacketPayload.Type<SyncAllCooldownsPacket> TYPE = new CustomPacketPayload.Type<>(Skillcasting.id("sync_cooldowns"));

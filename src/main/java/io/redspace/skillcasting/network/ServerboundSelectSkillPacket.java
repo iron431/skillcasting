@@ -10,7 +10,9 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
+import org.jetbrains.annotations.ApiStatus;
 
+@ApiStatus.Internal
 public final class ServerboundSelectSkillPacket implements CustomPacketPayload {
     public static final CustomPacketPayload.Type<ServerboundSelectSkillPacket> TYPE =
             new CustomPacketPayload.Type<>(Skillcasting.id("select_skill"));

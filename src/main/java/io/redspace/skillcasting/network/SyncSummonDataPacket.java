@@ -10,8 +10,10 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.world.entity.Entity;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
+import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 
+@ApiStatus.Internal
 public record SyncSummonDataPacket(int entityId, CasterId owner, boolean playerOwned) implements CustomPacketPayload {
 
     public static final Type<SyncSummonDataPacket> TYPE = new Type<>(Skillcasting.id("sync_summon_data"));

@@ -28,8 +28,10 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec2;
 import org.joml.Matrix4f;
 import org.joml.Vector4f;
+import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.Nullable;
 
+@ApiStatus.Internal
 public final class SkillWheelOverlay implements LayeredDraw.Layer {
     public static SkillWheelOverlay instance = new SkillWheelOverlay();
 

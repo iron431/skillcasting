@@ -16,7 +16,9 @@ import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.client.event.CustomizeGuiOverlayEvent;
 import org.joml.Vector3f;
+import org.jetbrains.annotations.ApiStatus;
 
+@ApiStatus.Internal
 public final class RecastOverlay implements LayeredDraw.Layer {
     public static final RecastOverlay instance = new RecastOverlay();
 

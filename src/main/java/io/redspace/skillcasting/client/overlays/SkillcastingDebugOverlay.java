@@ -16,11 +16,13 @@ import net.minecraft.client.gui.LayeredDraw;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.fml.loading.FMLLoader;
+import org.jetbrains.annotations.ApiStatus;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
+@ApiStatus.Internal
 public final class SkillcastingDebugOverlay implements LayeredDraw.Layer {
     public static final SkillcastingDebugOverlay instance = new SkillcastingDebugOverlay();
 
