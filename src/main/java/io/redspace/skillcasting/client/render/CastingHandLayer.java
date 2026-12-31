@@ -28,7 +28,7 @@ import org.jetbrains.annotations.Nullable;
 
 @ApiStatus.Internal
 @EventBusSubscriber(Dist.CLIENT)
-public class CastingHandLayer<T extends LivingEntity, M extends EntityModel<T> & ArmedModel> extends RenderLayer<T, M> {
+public class CastingHandLayer<T extends LivingEntity, M extends EntityModel<T>> extends RenderLayer<T, M> {
     public CastingHandLayer(RenderLayerParent<T, M> renderer) {
         super(renderer);
         if (renderer instanceof EntityRenderer<?> entityRenderer) {
@@ -38,7 +38,10 @@ public class CastingHandLayer<T extends LivingEntity, M extends EntityModel<T> &
 
     @Override
     public void render(PoseStack poseStack, MultiBufferSource bufferSource, int packedLight, T entity, float limbSwing, float limbSwingAmount, float partialTick, float ageInTicks, float netHeadYaw, float headPitch) {
-        recordCastingHand(getParentModel(), entity, poseStack, packedLight);
+        // a renderer can swap its model between frames
+        if (getParentModel() instanceof ArmedModel armedModel) {
+            recordCastingHand(armedModel, entity, poseStack, packedLight);
+        }
     }
 
     private static void recordCastingHand(ArmedModel model, LivingEntity entity, PoseStack poseStack, int packedLight) {
