@@ -57,11 +57,18 @@ repositories {
             includeGroup("maven.modrinth")
         }
     }
+    maven {
+        url = "https://maven.ftb.dev/releases"
+        content {
+            includeGroup("dev.ftb.mods")
+        }
+    }
 }
 
 dependencies {
     implementation "dev.kosmx.player-anim:player-animation-lib-forge:${player_animator_version}"
     compileOnly "maven.modrinth:better-combat:${better_combat_version}"
+    compileOnly("dev.ftb.mods:ftb-teams-neoforge:${ftb_teams_version}") { transitive = false }
 }
 
 tasks.withType(ProcessResources).configureEach {

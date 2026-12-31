@@ -5,6 +5,7 @@ import io.redspace.skillcasting.client.SkillcastingClient;
 import io.redspace.skillcasting.config.SkillcastingClientConfig;
 import io.redspace.skillcasting.config.SkillcastingServerConfig;
 import io.redspace.skillcasting.cast.SkillcastingEvents;
+import io.redspace.skillcasting.compat.CompatHandler;
 import io.redspace.skillcasting.network.SkillcastingPayloads;
 import io.redspace.skillcasting.registry.SkillcastingAttachments;
 import io.redspace.skillcasting.registry.SkillcastingAttributes;
@@ -19,6 +20,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
+import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.common.NeoForge;
 import org.jetbrains.annotations.NotNull;
@@ -39,6 +41,7 @@ public final class Skillcasting {
 
         modEventBus.addListener(SkillcastingRegistries::registerRegistries);
         modEventBus.addListener(SkillcastingPayloads::register);
+        modEventBus.addListener((FMLCommonSetupEvent event) -> event.enqueueWork(CompatHandler::init));
 
         modContainer.registerConfig(ModConfig.Type.CLIENT, SkillcastingClientConfig.SPEC);
         modContainer.registerConfig(ModConfig.Type.SERVER, SkillcastingServerConfig.SPEC);
