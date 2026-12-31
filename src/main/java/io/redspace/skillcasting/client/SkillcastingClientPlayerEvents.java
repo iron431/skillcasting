@@ -18,6 +18,7 @@ import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.MovementInputUpdateEvent;
 import net.neoforged.neoforge.client.event.ScreenEvent;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
+import net.neoforged.neoforge.event.level.LevelEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.jetbrains.annotations.ApiStatus;
 
@@ -58,9 +59,11 @@ public final class SkillcastingClientPlayerEvents {
     }
 
     @SubscribeEvent
-    public static void onPlayerLogOut(ClientPlayerNetworkEvent.LoggingOut event) {
-        SkillcastClientTickManager.clear();
-        SkillcastLevelRenderableManager.clear();
+    public static void onLevelUnload(LevelEvent.Unload event) {
+        if (event.getLevel().isClientSide()) {
+            SkillcastClientTickManager.clear();
+            SkillcastLevelRenderableManager.clear();
+        }
     }
 
     @SubscribeEvent
