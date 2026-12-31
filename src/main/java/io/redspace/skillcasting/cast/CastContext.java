@@ -6,8 +6,8 @@ import io.redspace.skillcasting.component.ComponentType;
 import io.redspace.skillcasting.resolver.CasterDirectionResolver;
 import io.redspace.skillcasting.resolver.CasterPositionResolver;
 import io.redspace.skillcasting.resolver.DirectionResolver;
-import io.redspace.skillcasting.resolver.PositionResolver;
 import io.redspace.skillcasting.registry.SkillcastingComponentTypes;
+import io.redspace.skillcasting.util.SkillcastingUtils;
 import net.minecraft.core.Holder;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
@@ -51,10 +51,13 @@ public final class CastContext {
     }
 
     public Vec3 position(PositionAnchor anchor) {
-        PositionResolver resolver = getOrDefault(SkillcastingComponentTypes.POSITION_RESOLVER, CasterPositionResolver.INSTANCE);
-        Vec3 pos = resolver.resolve(this, anchor);
+        Vec3 pos = SkillcastingUtils.toWorldPosition(level, resolvePosition(anchor));
         Vec3 offset = getOrDefault(SkillcastingComponentTypes.POSITION_MODIFIER, Vec3.ZERO);
         return pos.add(offset);
+    }
+
+    private Vec3 resolvePosition(PositionAnchor anchor) {
+        return getOrDefault(SkillcastingComponentTypes.POSITION_RESOLVER, CasterPositionResolver.INSTANCE).resolve(this, anchor);
     }
 
     public Vec3 direction() {
@@ -70,7 +73,7 @@ public final class CastContext {
     }
 
     private Vec3 rotate(Vec3 direction) {
-        Vec3 base = direction.normalize();
+        Vec3 base = SkillcastingUtils.toWorldDirection(level, resolvePosition(PositionAnchor.CASTING_POSITION), direction).normalize();
         Vec2 rotation = getOrNull(SkillcastingComponentTypes.ROTATION_MODIFIER);
         return rotation == null ? base : base.xRot(rotation.x).yRot(rotation.y);
     }

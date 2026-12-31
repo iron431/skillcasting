@@ -352,6 +352,14 @@ public final class SkillcastingUtils {
         return SableCompanion.INSTANCE.projectOutOfSubLevel(level, pos);
     }
 
+    public static Vec3 toWorldDirection(Level level, Vec3 pos, Vec3 direction) {
+        Vec3 worldPos = toWorldPosition(level, pos);
+        if (worldPos.equals(pos)) {
+            return direction;
+        }
+        return toWorldPosition(level, pos.add(direction)).subtract(worldPos);
+    }
+
     /**
      * On a Sable ship, the hit location is in the world and the block position is the stored one.
      */
