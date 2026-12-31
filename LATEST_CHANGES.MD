@@ -10,3 +10,4 @@
 - Fixed the hit area of cone skills tilting away from the aim when aiming up or down
 - Fixed cone skills missing every target when cast from a block, such as a dispenser
 - Fixed a crash when rendering frozen statues of mobs without arms
+- Fixed Sable support
