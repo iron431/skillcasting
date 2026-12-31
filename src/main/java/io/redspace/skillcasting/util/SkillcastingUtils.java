@@ -52,6 +52,8 @@ public final class SkillcastingUtils {
             new AABB(0, 0, 0, 4.5, 3, 4.5)
     );
 
+    private static final float CONE_HALF_ANGLE = 20 * Mth.DEG_TO_RAD;
+
     public static List<AABB> buildConeHitboxes(Vec3 origin, Vec3 direction) {
         List<AABB> coneColliders = new ArrayList<>(CONE_LAYER_TEMPLATES.size());
         for (AABB template : CONE_LAYER_TEMPLATES) {
@@ -120,12 +122,10 @@ public final class SkillcastingUtils {
         if (point.subtract(origin).dot(direction) < 0) {
             return false;
         }
-        float heightRatio = 4.5f / 3f; // magic numbers based on the original cone height/width ratio
-        float threshold = Mth.cos(30 * Mth.DEG_TO_RAD);
         // the tip is a block behind the origin, so the cone already has width where it starts
         Vec3 delta = point.subtract(origin.subtract(direction));
         return delta.lengthSqr() <= (range + 1) * (range + 1) &&
-                delta.multiply(1, heightRatio, 1).normalize().dot(direction) >= threshold;
+                delta.normalize().dot(direction) >= Mth.cos(CONE_HALF_ANGLE);
     }
 
     public static Set<Entity> collectConeTargets(CastContext castContext, Predicate<Entity> filter) {
