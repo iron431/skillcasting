@@ -63,12 +63,26 @@ repositories {
             includeGroup("dev.ftb.mods")
         }
     }
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = 'Sable'
+                url = 'https://maven.ryanhcode.dev/releases'
+            }
+        }
+        filter { includeGroup('dev.ryanhcode.sable-companion') }
+    }
 }
 
 dependencies {
     implementation "dev.kosmx.player-anim:player-animation-lib-forge:${player_animator_version}"
     compileOnly "maven.modrinth:better-combat:${better_combat_version}"
     compileOnly("dev.ftb.mods:ftb-teams-neoforge:${ftb_teams_version}") { transitive = false }
+    jarJar(implementation("dev.ryanhcode.sable-companion:sable-companion-common-${minecraft_version}:[${sable_companion_version},)")) {
+        version {
+            prefer(sable_companion_version)
+        }
+    }
 }
 
 tasks.withType(ProcessResources).configureEach {

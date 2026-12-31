@@ -286,7 +286,7 @@ public class AbstractSkillProjectile extends Projectile implements ISkillProject
     public void handleHitDetection() {
         Vec3 position = position();
         Vec3 destination = position.add(getDeltaMovement());
-        HitResult blockCollision = level().clip(new ClipContext(position, destination, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this));
+        HitResult blockCollision = SkillcastingUtils.clip(level(), new ClipContext(position, destination, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this));
         if (collidesWithBlocks() && blockCollision.getType() != HitResult.Type.MISS) {
             destination = blockCollision.getLocation();
         }

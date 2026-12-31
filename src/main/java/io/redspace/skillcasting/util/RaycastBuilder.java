@@ -107,7 +107,7 @@ public final class RaycastBuilder {
         Vec3 rayEnd = end;
 
         if (checkForBlocks) {
-            blockHitResult = level.clip(new ClipContext(start, end, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, originEntity == null ? CollisionContext.empty() : CollisionContext.of(originEntity)));
+            blockHitResult = SkillcastingUtils.clip(level, new ClipContext(start, end, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, originEntity == null ? CollisionContext.empty() : CollisionContext.of(originEntity)));
             rayEnd = blockHitResult.getLocation();
         }
 
@@ -184,7 +184,7 @@ public final class RaycastBuilder {
             // clamp the segment to the first block surface, or fabricate a miss at the segment end
             BlockHitResult blockHit;
             if (checkForBlocks) {
-                blockHit = level.clip(new ClipContext(castStart, castEnd, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, originEntity == null ? CollisionContext.empty() : CollisionContext.of(originEntity)));
+                blockHit = SkillcastingUtils.clip(level, new ClipContext(castStart, castEnd, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, originEntity == null ? CollisionContext.empty() : CollisionContext.of(originEntity)));
                 castEnd = blockHit.getLocation();
             } else {
                 blockHit = BlockHitResult.miss(castEnd, Direction.UP, BlockPos.containing(castEnd));

@@ -1,5 +1,6 @@
 package io.redspace.skillcasting.util;
 
+import dev.ryanhcode.sable.companion.SableCompanion;
 import io.redspace.skillcasting.skill.AbstractSkill;
 import io.redspace.skillcasting.cast.CastContext;
 import io.redspace.skillcasting.cast.ActiveCast;
@@ -342,6 +343,24 @@ public final class SkillcastingUtils {
 
     public static boolean canHitWithRaycast(Entity entity) {
         return entity.isPickable() && entity.isAlive() && !entity.isSpectator();
+    }
+
+    /**
+     * Blocks on a Sable ship are stored far from where the ship is.
+     */
+    public static Vec3 toWorldPosition(Level level, Vec3 pos) {
+        return SableCompanion.INSTANCE.projectOutOfSubLevel(level, pos);
+    }
+
+    /**
+     * On a Sable ship, the hit location is in the world and the block position is the stored one.
+     */
+    public static BlockHitResult clip(Level level, ClipContext clipContext) {
+        BlockHitResult hit = level.clip(clipContext);
+        if (hit.getType() == HitResult.Type.MISS) {
+            return hit;
+        }
+        return new BlockHitResult(toWorldPosition(level, hit.getLocation()), hit.getDirection(), hit.getBlockPos(), hit.isInside());
     }
 
     public static boolean hasLineOfSight(Level level, Vec3 start, Vec3 end, boolean checkForCollidableEntities) {
