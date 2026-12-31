@@ -10,7 +10,7 @@ import java.util.Map;
 @ApiStatus.Internal
 public class CompatHandler {
     private static final Map<String, Runnable> MOD_MAP = Map.of(
-            "ftbteams", () -> FtbTeamsProxy.PROXY = new FtbTeamsActualImpl()
+            "ftbteams", CompatHandler::initFtbTeams
     );
 
     public static void init() {
@@ -19,5 +19,13 @@ public class CompatHandler {
                 setup.run();
             }
         });
+    }
+
+    private static void initFtbTeams() {
+        // Teams Friendly Fire already hooks canHarmPlayer and isAlliedTo with its own toggleable pvp flag for teams,
+        // so this same-party check would just override it
+        if (!ModList.get().isLoaded("teamsfriendlyfire")) {
+            FtbTeamsProxy.PROXY = new FtbTeamsActualImpl();
+        }
     }
 }
