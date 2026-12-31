@@ -89,20 +89,43 @@ public final class SkillcastingUtils {
                 .expandTowards(right.scale(radius))
                 .expandTowards(right.scale(-radius))
                 .inflate(1);
-        float heightRatio = 4.5f / 3f; // magic numbers based on the original cone height/width ratio
         List<? extends Entity> entities = level.getEntities(caster, box, filter);
         HashSet<Entity> set = new HashSet<>();
-        float threshold = Mth.cos(30 * Mth.DEG_TO_RAD);
         for (Entity e : entities) {
-            Vec3 delta = e.getBoundingBox().getCenter().subtract(origin.subtract(direction));
-            if (delta.lengthSqr() <= (range + 1) * (range + 1) &&
-                    delta.multiply(1, heightRatio, 1).normalize().dot(direction) >= threshold &&
+            if (touchesCone(e.getBoundingBox(), origin, direction, range) &&
                     SkillcastingUtils.hasLineOfSight(level, sightOrigin, e.getBoundingBox().getCenter(), true)
             ) {
                 set.add(e);
             }
         }
         return set;
+    }
+
+    private static boolean touchesCone(AABB box, Vec3 origin, Vec3 direction, float range) {
+        float stepLength = 0.25f;
+        for (float distance = 0; distance <= range; distance += stepLength) {
+            Vec3 axisPoint = origin.add(direction.scale(distance));
+            Vec3 nearestInBox = new Vec3(
+                    Mth.clamp(axisPoint.x, box.minX, box.maxX),
+                    Mth.clamp(axisPoint.y, box.minY, box.maxY),
+                    Mth.clamp(axisPoint.z, box.minZ, box.maxZ));
+            if (isInCone(nearestInBox, origin, direction, range)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static boolean isInCone(Vec3 point, Vec3 origin, Vec3 direction, float range) {
+        if (point.subtract(origin).dot(direction) < 0) {
+            return false;
+        }
+        float heightRatio = 4.5f / 3f; // magic numbers based on the original cone height/width ratio
+        float threshold = Mth.cos(30 * Mth.DEG_TO_RAD);
+        // the tip is a block behind the origin, so the cone already has width where it starts
+        Vec3 delta = point.subtract(origin.subtract(direction));
+        return delta.lengthSqr() <= (range + 1) * (range + 1) &&
+                delta.multiply(1, heightRatio, 1).normalize().dot(direction) >= threshold;
     }
 
     public static Set<Entity> collectConeTargets(CastContext castContext, Predicate<Entity> filter) {
