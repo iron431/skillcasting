@@ -3,7 +3,6 @@ package io.redspace.skillcasting.relation;
 import io.redspace.skillcasting.config.SkillcastingServerConfig;
 import io.redspace.skillcasting.cast.CasterId;
 import io.redspace.skillcasting.summon.SummonHelper;
-import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
@@ -51,7 +50,8 @@ public enum Allyship {
         if (actor.isPassengerOfSameVehicle(recipient) || actorRoot.isPassengerOfSameVehicle(recipientRoot)) {
             return FRIEND;
         }
-        if (actorRoot instanceof Player && recipientRoot instanceof Player && !isPvpAllowed(actorRoot)) {
+        // vanilla asks the player being hit
+        if (actorRoot instanceof Player actorPlayer && recipientRoot instanceof Player recipientPlayer && !recipientPlayer.canHarmPlayer(actorPlayer)) {
             return FRIEND;
         }
         Team actorTeam = actorRoot.getTeam();
@@ -196,10 +196,5 @@ public enum Allyship {
             return level.getEntity(neutral.getPersistentAngerTarget());
         }
         return null;
-    }
-
-    private static boolean isPvpAllowed(Entity entity) {
-        MinecraftServer server = entity.getServer();
-        return server == null || server.isPvpAllowed();
     }
 }
