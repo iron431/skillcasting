@@ -68,6 +68,10 @@ public final class SkillcastingUtils {
     }
 
     public static Set<Entity> collectConeTargets(Level level, @Nullable Entity caster, Vec3 origin, Vec3 direction, float range, Predicate<Entity> filter) {
+        return collectConeTargets(level, caster, origin, origin, direction, range, filter);
+    }
+
+    private static Set<Entity> collectConeTargets(Level level, @Nullable Entity caster, Vec3 origin, Vec3 sightOrigin, Vec3 direction, float range, Predicate<Entity> filter) {
         float radius = range / 2;
         Vec3 end = origin.add(direction.scale(range));
         Vec3 up = new Vec3(0, 1, 0);
@@ -93,7 +97,7 @@ public final class SkillcastingUtils {
             Vec3 delta = e.getBoundingBox().getCenter().subtract(origin.subtract(direction));
             if (delta.lengthSqr() <= (range + 1) * (range + 1) &&
                     delta.multiply(1, heightRatio, 1).normalize().dot(direction) >= threshold &&
-                    SkillcastingUtils.hasLineOfSight(level, origin, e.getBoundingBox().getCenter(), true)
+                    SkillcastingUtils.hasLineOfSight(level, sightOrigin, e.getBoundingBox().getCenter(), true)
             ) {
                 set.add(e);
             }
@@ -106,6 +110,8 @@ public final class SkillcastingUtils {
                 castContext.level(),
                 castContext.entityOwner(),
                 castContext.position(PositionAnchor.CASTING_POSITION_CENTER),
+                // the center of a block caster is inside its own collision
+                castContext.position(PositionAnchor.CASTING_POSITION),
                 castContext.direction(),
                 castContext.getOrDefault(SkillcastingComponentTypes.CAST_RANGE, 7.75f),
                 filter
